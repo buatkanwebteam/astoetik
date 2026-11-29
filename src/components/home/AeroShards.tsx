@@ -1324,6 +1324,8 @@ export default function AeroShards({
 
       const state = {
         visible: false,
+        /** Sudah menggambar satu frame (shader terkompilasi, kanvas berisi). */
+        primed: false,
         clock: 0,
         last: 0,
         travel: new Float64Array(LEVELS),
@@ -2021,10 +2023,18 @@ export default function AeroShards({
 
       const tick = (now: number) => {
         raf = requestAnimationFrame(tick);
-        if (!state.visible || document.hidden) {
+        // Hemat GPU agar scroll tetap mulus:
+        // - Frame pertama selalu digambar saat halaman dimuat (walau belum terlihat), supaya kompilasi shader
+        //   tidak terjadi tepat ketika section discroll masuk, dan kanvas sudah berisi saat muncul.
+        // - Setelah itu, berhenti menggambar saat tidak terlihat, tab tersembunyi, atau halaman sedang di-scroll
+        //   (atribut data-scrolling di <html>, dipasang oleh useGlassScrollPerf di SmoothScroll.tsx). Frame terakhir
+        //   tetap tampil; animasi lanjut mulus begitu scroll berhenti (state.last ikut maju, jadi tidak melompat).
+        const scrolling = document.documentElement.hasAttribute('data-scrolling');
+        if (state.primed && (!state.visible || document.hidden || scrolling)) {
           state.last = now;
           return;
         }
+        state.primed = true;
         const s = settingsRef.current;
         const dt = state.last ? Math.min((now - state.last) / 1000, 0.05) : 0;
         state.last = now;

@@ -3,7 +3,7 @@ import { AnimatedCounter, WordReveal } from "./motion";
 import { GlassLink } from "./GlassLink";
 import { ProductCollection } from "./ProductCollection";
 import { OrgModal } from "./OrgModal";
-import { RecapCard } from "./RecapCard";
+import { GalleryCard, MAJALAH, RECAP } from "./RecapCard";
 import { AskaPromo } from "./AskaPromo";
 import { Faq } from "./Faq";
 import { FABRIC_TEXTURE, InnerBorder, ParangCorner } from "./ornaments";
@@ -29,24 +29,30 @@ function Marquee({ items, rev, render }: { items: string[]; rev?: boolean; rende
 export function AboutPanel({ products }: { products: Product[] }) {
   const first = products[0];
   return (
-    <div className="grid w-full gap-6 px-4 pt-[clamp(2.5rem,8vh,5rem)] md:px-6 lg:grid-cols-[1.15fr_1.4fr] lg:gap-8">
+    // HP: jarak atas minimal 4.25rem agar label tidak tertutup tombol "Menu" mengambang di kiri atas (bawahnya 56px).
+    <div className="grid w-full gap-6 px-4 pt-[clamp(2.5rem,8vh,5rem)] max-md:pt-[max(4.25rem,8vh)] md:px-6 lg:grid-cols-[1.15fr_1.4fr] lg:gap-8">
       <div className="flex flex-col justify-center">
         <p className="text-xs uppercase tracking-[0.25em] text-hm-mid">Tentang ASTOETIK</p>
+        {/* HP: panel ini tetap tampil di atas animasi canting, jadi dibuat ringkas (huruf lebih kecil, tombol
+            sebaris) agar tidak menimpa kartu timeline di bawahnya. HP pendek (< 700px) sedikit lebih kecil lagi.
+            Desktop tidak berubah. */}
         <WordReveal
           text="Dibangun untuk masa depan batik Indonesia"
-          className="mt-2 font-display text-[clamp(1.9rem,4.6vh+1rem,3.6rem)] font-medium leading-[1.05] tracking-[-0.03em] text-[#141414]"
+          className="mt-2 font-display text-[clamp(1.9rem,4.6vh+1rem,3.6rem)] font-medium leading-[1.05] tracking-[-0.03em] text-[#141414] max-md:text-[clamp(1.6rem,7.5vw,2.1rem)] [@media(max-width:767px)_and_(max-height:700px)]:text-[clamp(1.4rem,6.6vw,1.75rem)]"
         />
-        <p className="mt-3 max-w-xl text-[clamp(0.85rem,1.6vh+0.2rem,1.05rem)] leading-snug text-hm-muted">
+        <p className="mt-3 max-w-xl text-[clamp(0.85rem,1.6vh+0.2rem,1.05rem)] leading-snug text-hm-muted max-md:text-sm [@media(max-width:767px)_and_(max-height:700px)]:mt-2 [@media(max-width:767px)_and_(max-height:700px)]:text-xs">
           <strong className="font-semibold text-[#141414]">Teknologi bertemu warisan budaya.</strong> ASTOETIK berfokus pada inovasi peralatan batik
           listrik, peralatan pendukung, dan ekosistem membatik, dari produk fisik menuju panduan, bantuan, dan layanan digital.
         </p>
-        <div className="mt-4 flex flex-wrap gap-3">
-          <GlassLink href="#produk" variant="filled" tint="#3e2414">
-            Jelajahi produk
-          </GlassLink>
-        </div>
-        <div className="mt-3">
-          <OrgModal />
+        <div className="mt-4 flex flex-col items-start gap-3 max-md:flex-row max-md:items-center [@media(max-width:767px)_and_(max-height:700px)]:mt-3">
+          <div className="flex flex-wrap gap-3">
+            <GlassLink href="#produk" variant="filled" tint="#3e2414">
+              Jelajahi produk
+            </GlassLink>
+          </div>
+          <div>
+            <OrgModal />
+          </div>
         </div>
       </div>
 
@@ -92,8 +98,12 @@ function GlossCard({ children, className = "", inner = "p-8", back, bubbles = "a
   }[bubbles];
   return (
     <div
-      className={`relative overflow-hidden rounded-3xl bg-gradient-to-br from-white/25 via-white/10 to-white/[.04] shadow-[0_24px_50px_-20px_rgba(0,0,0,.7),inset_0_1px_0_rgba(255,255,255,.45),inset_0_-1px_0_rgba(255,255,255,.08)] ring-1 ring-white/25 md:backdrop-blur-md ${className}`}
+      className={`relative overflow-hidden rounded-3xl bg-gradient-to-br from-white/25 via-white/10 to-white/[.04] shadow-[0_24px_50px_-20px_rgba(0,0,0,.7),inset_0_1px_0_rgba(255,255,255,.45),inset_0_-1px_0_rgba(255,255,255,.08)] ring-1 ring-white/25 md:isolate ${className}`}
     >
+      {/* md:isolate menggantikan md:backdrop-blur-md: latar section sudah di-blur (batik-coklat-blur.jpg), jadi blur
+          tambahan tidak terlihat, tapi dihitung ulang tiap frame saat scroll. Yang tetap dibutuhkan dari blur itu
+          hanyalah efek isolasinya (foto mix-blend-luminosity di kartu ke-3 berbaur dengan kartu, bukan latar).
+          Hasil diukur identik (selisih piksel maks 4/255). */}
       {back}
       {layout.map((pos, i) => (
         <span
@@ -127,7 +137,7 @@ export function Needs({ products }: { products: Product[] }) {
     { l: "Canting", n: canting, c: "bg-white/80" },
   ];
   return (
-    <section id="kebutuhan" className="flex min-h-[calc(100vh+33px)] w-full flex-col bg-[#261a11] bg-[url(/home/batik-coklat.jpg)] bg-cover bg-center pb-8 pt-[clamp(2.5rem,8vh,5rem)] text-white md:pb-12">
+    <section id="kebutuhan" className="flex min-h-[calc(100vh+33px)] w-full flex-col bg-[#261a11] bg-[url(/home/batik-coklat-blur.jpg)] bg-cover bg-center pb-8 pt-[clamp(2.5rem,8vh,5rem)] text-white md:pb-12">
       <WordReveal
         text="Mulai dari kebutuhan Anda"
         className="px-4 text-center font-display text-3xl font-medium leading-[1.05] tracking-[-0.03em] sm:text-4xl md:text-6xl"
@@ -229,7 +239,7 @@ export function ProductShelf({ products }: { products: Product[] }) {
   return (
     <section
       id="produk"
-      className="flex h-[calc(100vh+33px)] min-h-[600px] w-full flex-col overflow-hidden bg-hm-sand/50 bg-[url(/home/batik-krem.jpg)] bg-cover bg-center pb-6 pt-[clamp(1.5rem,5vh,3.5rem)]"
+      className="flex h-[calc(100vh+33px)] min-h-[600px] w-full flex-col overflow-hidden bg-hm-sand/50 bg-[url(/home/batik-krem-blur.jpg)] bg-cover bg-center pb-6 pt-[clamp(1.5rem,5vh,3.5rem)]"
     >
       <div className={`${wrapW} flex min-h-0 flex-1 flex-col`}>
         <WordReveal text="Produk dan teknologi untuk membatik" className={`${h2} mb-3 text-center !text-[clamp(1.5rem,4.5vh,3rem)] md:mb-5`} />
@@ -256,11 +266,11 @@ const EVENTS: { kicker: string; t: string; d: string; note: string; bg: string; 
     bg: "from-[#7a5233] via-[#573823] to-[#33200f]",
   },
   {
-    kicker: "Artikel",
+    // Isi kartu dan pop up ada di MAJALAH (RecapCard.tsx).
+    kicker: "Majalah digital",
     t: "Blog & Majalah",
-    d: "Artikel, tips, dan majalah digital seputar batik.",
-    note: "Baca artikel dan majalah digital.",
-    href: "https://www.astoetik.com/majalah/",
+    d: "",
+    note: "",
     bg: "from-[#d6a642] via-[#b9843a] to-[#8c5a2f]",
   },
 ];
@@ -274,8 +284,10 @@ export function EventsCta() {
         </div>
         <div className="grid gap-6 md:grid-cols-3">
           {EVENTS.map((e) => {
-            if (e.t === "Event Recap") {
-              return <RecapCard key={e.t} bg={`bg-gradient-to-br ${e.bg}`} className="relative flex min-h-[280px] flex-col overflow-hidden rounded-3xl p-7 text-white shadow-[0_16px_40px_-18px_rgba(62,36,20,.45)]" />;
+            // Kartu galeri: klik membuka pop up slide foto (Event Recap, Blog & Majalah).
+            const gallery = e.t === "Event Recap" ? RECAP : e.t === "Blog & Majalah" ? MAJALAH : null;
+            if (gallery) {
+              return <GalleryCard key={e.t} gallery={gallery} bg={`bg-gradient-to-br ${e.bg}`} className="relative flex min-h-[280px] flex-col overflow-hidden rounded-3xl p-7 text-white shadow-[0_16px_40px_-18px_rgba(62,36,20,.45)]" />;
             }
             const Card = e.href ? "a" : "div";
             return (

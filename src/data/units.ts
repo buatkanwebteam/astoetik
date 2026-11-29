@@ -1,12 +1,11 @@
 import type { ProductUnit } from "../types";
 import { PRODUCTS } from "./products";
+import { WARRANTY_MONTHS } from "../lib/warranty";
 
 // SAMPLE DATA for demos: three units per product. Production codes, dates and
 // QC officers are placeholders (not from Astoetik's records) and every unit says
 // so in its note. Fixed dates keep the seed stable; the mix is deliberate so the
 // unit page shows every state: warranty active / expired, QC passed / pending.
-
-const WARRANTY_MONTHS = 12;
 
 const pad = (n: number) => String(n).padStart(2, "0");
 

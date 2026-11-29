@@ -29,7 +29,9 @@ export function WordReveal({
           aria-hidden
           className="inline-block whitespace-pre"
           initial={{ opacity: 0.15, filter: "blur(2px)" }}
-          animate={inView || reduce ? { opacity: 1, filter: "blur(0px)" } : undefined}
+          // transitionEnd: setelah selesai, filter dilepas sepenuhnya. "blur(0px)" tampak sama tapi membuat
+          // tiap kata tetap jadi lapisan filter terpisah yang ikut digambar ulang saat scroll.
+          animate={inView || reduce ? { opacity: 1, filter: "blur(0px)", transitionEnd: { filter: "none" } } : undefined}
           transition={reduce ? { duration: 0 } : { duration: 0.5, delay: delay + i * 0.06, ease: "easeOut" }}
         >
           {w}

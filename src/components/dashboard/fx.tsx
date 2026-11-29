@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
-import { useInView, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
+import { animate, useInView, useReducedMotion } from "framer-motion";
 
 /**
  * Count-up number, modelled on the reactbits.dev "CountUp" component:
- * a spring-driven motion value written straight to the DOM node (no re-render per frame).
+ * a fixed-duration tween written straight to the DOM node (no re-render per frame).
  */
 export function CountUp({
   to,
@@ -22,33 +22,45 @@ export function CountUp({
 }) {
   const ref = useRef<HTMLSpanElement>(null);
   const reduce = useReducedMotion();
-  const motionValue = useMotionValue(0);
-  const spring = useSpring(motionValue, { damping: 20 + 40 * (1 / duration), stiffness: 100 * (1 / duration) });
   const inView = useInView(ref, { once: true, margin: "0px" });
+  const from = useRef(0);
 
   const fmt = (n: number) =>
     `${n.toLocaleString("id-ID", { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}${suffix}`;
 
+  // Tulis ke DOM hanya bila teks yang tampil benar-benar berubah (tiap penggantian teks = layout + raster ulang).
+  const write = (n: number) => {
+    const el = ref.current;
+    const text = fmt(n);
+    if (el && el.textContent !== text) el.textContent = text;
+  };
+
   useEffect(() => {
-    if (ref.current) ref.current.textContent = fmt(reduce ? to : 0);
+    write(reduce ? to : 0);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Durasi tetap dengan perlambatan di akhir, selesai tepat `duration` detik.
+  // (Sebelumnya pegas sangat teredam: untuk angka jutaan ekornya merayap ±10 detik, mengganti teks setiap frame
+  // dan membuat scroll dashboard tersendat.)
   useEffect(() => {
-    if (inView) motionValue.set(to);
-  }, [inView, to, motionValue]);
-
-  useEffect(() => {
-    return spring.on("change", (latest) => {
-      if (ref.current && !reduce) ref.current.textContent = fmt(latest);
+    if (reduce) {
+      write(to);
+      from.current = to;
+      return;
+    }
+    if (!inView) return;
+    const controls = animate(from.current, to, {
+      duration,
+      ease: [0.16, 1, 0.3, 1],
+      onUpdate: (v) => {
+        from.current = v;
+        write(v);
+      },
     });
+    return () => controls.stop();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [spring, reduce, decimals, suffix]);
-
-  useEffect(() => {
-    if (reduce && ref.current) ref.current.textContent = fmt(to);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [reduce, to, decimals, suffix]);
+  }, [inView, to, reduce, duration, decimals, suffix]);
 
   return <span ref={ref} className={className} aria-label={fmt(to)} />;
 }

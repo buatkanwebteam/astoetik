@@ -233,6 +233,24 @@ html.lenis body {
   overflow: hidden;
 }
 
+/* Performa kaca glisse saat scroll (diatur oleh SmoothScroll.tsx).
+   Di luar viewport: tanpa backdrop-filter (tidak terlihat, jadi tidak ada perubahan tampilan).
+   Selama scroll: lensa SVG dilepas sementara; blur dan saturate tetap, kembali saat scroll berhenti. */
+.lg-glass[data-glass-off] {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html[data-scrolling] .lg-glass {
+  --lg-filter: saturate(1.5) !important;
+}
+
+/* Panel filter katalog (layar kecil) meluncur dari kanan. */
+@keyframes drawer-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+
 /* Glossy cards: soft top-left light, inner edge highlight, diagonal sheen. */
 .glossy {
   position: relative;

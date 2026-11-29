@@ -1,0 +1,1060 @@
+[     835ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[     970ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[    1287ms] [INFO] Images loaded lazily and replaced with placeholders. Load events are deferred. See https://go.microsoft.com/fwlink/?linkid=2048113 @ http://localhost:3000/?v=1440900false:1
+[    1698ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ http://localhost:3000/_next/static/chunks/node_modules_vgpu_dist_0atxy0q7bx1s-._.js:3293
+[    1710ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ http://localhost:3000/_next/static/chunks/node_modules_vgpu_dist_0atxy0q7bx1s-._.js:3293
+[    3844ms] [INFO] Images loaded lazily and replaced with placeholders. Load events are deferred. See https://go.microsoft.com/fwlink/?linkid=2048113 @ http://localhost:3000/?v=1366625false:1
+[    3950ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[    3967ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[    4359ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ http://localhost:3000/_next/static/chunks/node_modules_vgpu_dist_0atxy0q7bx1s-._.js:3293
+[    4370ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ http://localhost:3000/_next/static/chunks/node_modules_vgpu_dist_0atxy0q7bx1s-._.js:3293
+[    6360ms] [INFO] Images loaded lazily and replaced with placeholders. Load events are deferred. See https://go.microsoft.com/fwlink/?linkid=2048113 @ http://localhost:3000/?v=1280590false:1
+[    6448ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[    6505ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[    6721ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ http://localhost:3000/_next/static/chunks/node_modules_vgpu_dist_0atxy0q7bx1s-._.js:3293
+[    6733ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ http://localhost:3000/_next/static/chunks/node_modules_vgpu_dist_0atxy0q7bx1s-._.js:3293
+[    8752ms] [INFO] Images loaded lazily and replaced with placeholders. Load events are deferred. See https://go.microsoft.com/fwlink/?linkid=2048113 @ http://localhost:3000/?v=1440900true:1
+[    8817ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[    8839ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[    9164ms] [WARNING] You have Reduced Motion enabled on your device. Animations may not appear as expected.. For more information and steps for solving, visit https://motion.dev/troubleshooting/reduced-motion-disabled @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[    9260ms] [ERROR] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+%s%s https://react.dev/link/hydration-mismatch 
+
+  ...
+    <SegmentViewNode type="page" pagePath="page.tsx">
+      <SegmentTrieNode>
+      <Home>
+        <main className="w-full fle...">
+          <SmoothScroll>
+          <Hero>
+          <Timeline>
+          <section>
+          ...
+            <ProductCollection products={[...]}>
+              <div className="flex min-h...">
+                <div className="flex min-h...">
+                  <div>
+                  <div ref={{current:null}} className="relative -...">
+                    <AnimatePresence mode="popLayout" initial={false} custom={0}>
+                      <PresenceChild isPresent={true} initial={false} custom={0} presenceAffectsLayout={true} ...>
+                        <PopChild pop={true} isPresent={true} anchorX="left" anchorY="top" root={undefined} ...>
+                          <PopChildMeasure isPresent={true} getElement={function getElement} sizeRef={{...}} pop={true}>
+                            <motion.ul custom={0} variants={undefined} initial="enter" animate="center" exit="exit" ...>
+                              <ul
+                                className="grid h-full gap-2 md:gap-3"
+                                style={{
++                                 gridTemplateColumns: "repeat(3, minmax(0, 1fr))"
++                                 gridTemplateRows: "repeat(2, minmax(0, 1fr))"
+-                                 grid-template-columns: "repeat(3, minmax(0px, 1fr))"
+-                                 grid-template-rows: "repeat(2, minmax(0px, 1fr))"
+-                                 opacity: "1"
+-                                 transform: "none"
+                                }}
+                                ref={function useMotionRef.useCallback}
+                              >
+                                <motion.li variants={undefined} className="min-h-0">
+                                  <li
+                                    className="min-h-0"
++                                   style={{}}
+-                                   style={{opacity:"1",transform:"none"}}
+                                    ref={function useMotionRef.useCallback}
+                                  >
+                                <motion.li variants={undefined} className="min-h-0">
+                                  <li
+                                    className="min-h-0"
++                                   style={{}}
+-                                   style={{opacity:"1",transform:"none"}}
+                                    ref={function useMotionRef.useCallback}
+                                  >
+                                <motion.li variants={undefined} className="min-h-0">
+                                  <li
+                                    className="min-h-0"
++                                   style={{}}
+-                                   style={{opacity:"1",transform:"none"}}
+                                    ref={function useMotionRef.useCallback}
+                                  >
+                                <motion.li variants={undefined} className="min-h-0">
+                                  <li
+                                    className="min-h-0"
++                                   style={{}}
+-                                   style={{opacity:"1",transform:"none"}}
+                                    ref={function useMotionRef.useCallback}
+                                  >
+                                <motion.li variants={undefined} className="min-h-0">
+                                  <li
+                                    className="min-h-0"
++                                   style={{}}
+-                                   style={{opacity:"1",transform:"none"}}
+                                    ref={function useMotionRef.useCallback}
+                                  >
+                                <motion.li variants={undefined} className="min-h-0">
+                                  <li
+                                    className="min-h-0"
++                                   style={{}}
+-                                   style={{opacity:"1",transform:"none"}}
+                                    ref={function useMotionRef.useCallback}
+                                  >
+                  ...
+                ...
+          ...
+ @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:996
+[    9313ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ http://localhost:3000/_next/static/chunks/node_modules_vgpu_dist_0atxy0q7bx1s-._.js:3293
+[    9330ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ http://localhost:3000/_next/static/chunks/node_modules_vgpu_dist_0atxy0q7bx1s-._.js:3293
+[    9934ms] [WARNING] Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('https://www.youtube.com') does not match the recipient window's origin ('http://localhost:3000'). @ https://www.youtube.com/s/player/b485e332/www-widgetapi.vflset/www-widgetapi.js:164
+[   10454ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[   10556ms] [LOG] [Fast Refresh] done in 266ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[   10759ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[   10979ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[   11047ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[   11138ms] [INFO] Images loaded lazily and replaced with placeholders. Load events are deferred. See https://go.microsoft.com/fwlink/?linkid=2048113 @ http://localhost:3000/?v=390844false:1
+[   11302ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ http://localhost:3000/_next/static/chunks/node_modules_vgpu_dist_0atxy0q7bx1s-._.js:3293
+[   11314ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ http://localhost:3000/_next/static/chunks/node_modules_vgpu_dist_0atxy0q7bx1s-._.js:3293
+[   12420ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ :1
+[   18858ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd002.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[   18858ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd002n.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[   18858ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd003n.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[   18858ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fk-cl001.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[   18858ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fk-cl002.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[   18858ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fb-kc001.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[   22215ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd002.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[   22215ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd002n.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[   22215ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd003n.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[   22215ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fk-cl001.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[   22215ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fk-cl002.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[   22216ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fb-kc001.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[   25247ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd002.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[   25247ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd002n.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[   25247ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd003n.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[   25247ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fk-cl001.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[   25247ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fk-cl002.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[   25247ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fb-kc001.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[   32184ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd002.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[   32184ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd002n.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[   32184ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd003n.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[   32184ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fk-cl001.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[   32184ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fk-cl002.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[   32184ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fb-kc001.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[   42164ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd002.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[   42164ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd002n.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[   42165ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd003n.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[   42165ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fk-cl001.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[   42165ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fk-cl002.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[   42165ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fb-kc001.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[   51113ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd002.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[   51114ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd002n.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[   51114ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd003n.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[   51114ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fk-cl001.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[   51114ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fk-cl002.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[   51115ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fb-kc001.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[   55927ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd002.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[   55927ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd002n.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[   55927ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd003n.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[   55927ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fk-cl001.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[   55927ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fk-cl002.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[   55927ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fb-kc001.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[   56435ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[   56461ms] [LOG] [Fast Refresh] done in 41ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[   56581ms] [LOG] [Fast Refresh] done in 41ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[   57804ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[   57933ms] ReferenceError: StaticList is not defined
+    at Timeline (http://localhost:3000/_next/static/chunks/src_0fh69dej1012f._.js?id=%255Bproject%255D/src/components/home/Timeline.tsx+%255Bapp-client%255D+(ecmascript):261:224)
+    at Object.react_stack_bottom_frame (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15013:24)
+    at renderWithHooks (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:4451:24)
+    at updateFunctionComponent (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:5923:21)
+    at beginWork (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:6549:24)
+    at runWithFiberInDEV (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:777:74)
+    at performUnitOfWork (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:9440:97)
+    at workLoopSync (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:9334:40)
+    at renderRootSync (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:9318:13)
+    at performWorkOnRoot (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:8984:47)
+    at performSyncWorkOnRoot (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:10148:9)
+    at flushSyncWorkAcrossRoots_impl (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:10064:316)
+    at flushSyncWork$1 (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:9118:86)
+    at Object.scheduleRefresh (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:82:13)
+    at http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_1amofcmz--cdp._.js:405:33
+    at Set.forEach (<anonymous>)
+    at Object.performReactRefresh (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_1amofcmz--cdp._.js:398:38)
+    at applyUpdate (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_1amofcmz--cdp._.js:138:31)
+    at http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_1amofcmz--cdp._.js:146:13
+[   57988ms] [LOG] [Fast Refresh] done in 204ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[   59089ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[   59091ms] [WARNING] [Fast Refresh] performing full reload because your application had an unrecoverable error @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[   59184ms] ReferenceError: useReducedMotion is not defined
+    at Timeline (http://localhost:3000/_next/static/chunks/src_0fh69dej1012f._.js?id=%255Bproject%255D/src/components/home/Timeline.tsx+%255Bapp-client%255D+(ecmascript):211:20)
+    at Object.react_stack_bottom_frame (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15013:24)
+    at renderWithHooks (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:4451:24)
+    at updateFunctionComponent (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:5923:21)
+    at beginWork (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:6524:540)
+    at runWithFiberInDEV (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:777:74)
+    at performUnitOfWork (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:9440:97)
+    at workLoopSync (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:9334:40)
+    at renderRootSync (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:9318:13)
+    at performWorkOnRoot (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:8984:47)
+    at performSyncWorkOnRoot (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:10148:9)
+    at flushSyncWorkAcrossRoots_impl (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:10064:316)
+    at flushSyncWork$1 (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:9118:86)
+    at Object.scheduleRefresh (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:82:13)
+    at http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_1amofcmz--cdp._.js:405:33
+    at Set.forEach (<anonymous>)
+    at Object.performReactRefresh (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_1amofcmz--cdp._.js:398:38)
+    at applyUpdate (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_1amofcmz--cdp._.js:138:31)
+    at http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_1amofcmz--cdp._.js:146:13
+[   59212ms] [LOG] [Fast Refresh] done in 12ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[   59655ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[   59681ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[   60383ms] ReferenceError: useReducedMotion is not defined
+    at Timeline (http://localhost:3000/_next/static/chunks/src_0fh69dej1012f._.js:7911:20)
+    at Object.react_stack_bottom_frame (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15013:24)
+    at renderWithHooks (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:4451:24)
+    at updateFunctionComponent (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:5923:21)
+    at beginWork (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:6524:540)
+    at runWithFiberInDEV (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:777:74)
+    at performUnitOfWork (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:9440:97)
+    at workLoopConcurrentByScheduler (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:9436:58)
+    at renderRootConcurrent (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:9419:71)
+    at performWorkOnRoot (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:8947:150)
+    at performWorkOnRootViaSchedulerTask (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:10140:9)
+    at MessagePort.performWorkUntilDeadline (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_1amofcmz--cdp._.js:1864:64)
+[   61366ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[   61369ms] [WARNING] [Fast Refresh] performing full reload because your application had an unrecoverable error @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[   61444ms] [LOG] [Fast Refresh] done in 6ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[   61555ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[   61599ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[   61815ms] ReferenceError: useReducedMotion is not defined
+    at Timeline (http://localhost:3000/_next/static/chunks/src_0fh69dej1012f._.js:7911:20)
+    at Object.react_stack_bottom_frame (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15013:24)
+    at renderWithHooks (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:4451:24)
+    at updateFunctionComponent (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:5923:21)
+    at beginWork (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:6524:540)
+    at runWithFiberInDEV (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:777:74)
+    at performUnitOfWork (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:9440:97)
+    at workLoopConcurrentByScheduler (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:9436:58)
+    at renderRootConcurrent (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:9419:71)
+    at performWorkOnRoot (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:8947:150)
+    at performWorkOnRootViaSchedulerTask (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:10140:9)
+    at MessagePort.performWorkUntilDeadline (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_1amofcmz--cdp._.js:1864:64)
+[   62783ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[   62786ms] [WARNING] [Fast Refresh] performing full reload because your application had an unrecoverable error @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[   62847ms] [LOG] [Fast Refresh] done in 11ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[   62948ms] [LOG] [Fast Refresh] done in 11ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[   63070ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[   63132ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[   63261ms] ReferenceError: useReducedMotion is not defined
+    at Timeline (http://localhost:3000/_next/static/chunks/src_0fh69dej1012f._.js:7911:20)
+    at Object.react_stack_bottom_frame (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15013:24)
+    at renderWithHooks (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:4451:24)
+    at updateFunctionComponent (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:5923:21)
+    at beginWork (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:6524:540)
+    at runWithFiberInDEV (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:777:74)
+    at performUnitOfWork (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:9440:97)
+    at workLoopConcurrentByScheduler (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:9436:58)
+    at renderRootConcurrent (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:9419:71)
+    at performWorkOnRoot (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:8947:150)
+    at performWorkOnRootViaSchedulerTask (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:10140:9)
+    at MessagePort.performWorkUntilDeadline (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_1amofcmz--cdp._.js:1864:64)
+[   64555ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[   64558ms] [WARNING] [Fast Refresh] performing full reload because your application had an unrecoverable error @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[   64605ms] [LOG] [Fast Refresh] done in 79ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[   64849ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[   64905ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[   65232ms] [INFO] Images loaded lazily and replaced with placeholders. Load events are deferred. See https://go.microsoft.com/fwlink/?linkid=2048113 @ http://localhost:3000/?v=390844false:1
+[   65481ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ http://localhost:3000/_next/static/chunks/node_modules_vgpu_dist_0atxy0q7bx1s-._.js:3293
+[   65491ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ http://localhost:3000/_next/static/chunks/node_modules_vgpu_dist_0atxy0q7bx1s-._.js:3293
+[   66257ms] [WARNING] Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('https://www.youtube.com') does not match the recipient window's origin ('http://localhost:3000'). @ https://www.youtube.com/s/player/b485e332/www-widgetapi.vflset/www-widgetapi.js:164
+[   66369ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[   66373ms] [LOG] [Fast Refresh] done in 104ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[   70361ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd002.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[   70362ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd002n.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[   70362ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd003n.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[   70362ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fk-cl001.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[   70362ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fk-cl002.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[   70362ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fb-kc001.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[   73633ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ :1
+[   78915ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[   78985ms] [LOG] [Fast Refresh] done in 69ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[   80624ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd002.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[   80624ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd002n.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[   80624ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd003n.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[   80624ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fk-cl001.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[   80624ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fk-cl002.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[   80624ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fb-kc001.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[   80667ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[   80730ms] [LOG] [Fast Refresh] done in 22ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[   80787ms] [LOG] [Fast Refresh] done in 22ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[   80848ms] [LOG] [Fast Refresh] done in 22ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[   85174ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd002.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[   85174ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd002n.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[   85174ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd003n.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[   85174ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fk-cl001.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[   85174ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fk-cl002.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[   85174ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fb-kc001.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[   90696ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd002.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[   90697ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd002n.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[   90697ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd003n.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[   90697ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fk-cl001.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[   90697ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fk-cl002.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[   90697ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fb-kc001.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[  102290ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd002.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[  102290ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd002n.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[  102290ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd003n.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[  102290ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fk-cl001.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[  102290ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fk-cl002.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[  102290ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fb-kc001.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?v=390844false:1
+[  109416ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  109442ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  109816ms] [INFO] Images loaded lazily and replaced with placeholders. Load events are deferred. See https://go.microsoft.com/fwlink/?linkid=2048113 @ http://localhost:3000/?tl=d1440:1
+[  110083ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ http://localhost:3000/_next/static/chunks/node_modules_vgpu_dist_0atxy0q7bx1s-._.js:3293
+[  110093ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ http://localhost:3000/_next/static/chunks/node_modules_vgpu_dist_0atxy0q7bx1s-._.js:3293
+[  110814ms] [WARNING] Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('https://www.youtube.com') does not match the recipient window's origin ('http://localhost:3000'). @ https://www.youtube.com/s/player/b485e332/www-widgetapi.vflset/www-widgetapi.js:164
+[  111014ms] [WARNING] Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('https://www.youtube.com') does not match the recipient window's origin ('http://localhost:3000'). @ https://www.youtube.com/s/player/b485e332/www-widgetapi.vflset/www-widgetapi.js:164
+[  111246ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  111480ms] [LOG] [Fast Refresh] done in 340ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  113210ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ :1
+[  116645ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  116665ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  117181ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ http://localhost:3000/_next/static/chunks/node_modules_vgpu_dist_0atxy0q7bx1s-._.js:3293
+[  117191ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ http://localhost:3000/_next/static/chunks/node_modules_vgpu_dist_0atxy0q7bx1s-._.js:3293
+[  117763ms] [WARNING] Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('https://www.youtube.com') does not match the recipient window's origin ('http://localhost:3000'). @ https://www.youtube.com/s/player/b485e332/www-widgetapi.vflset/www-widgetapi.js:164
+[  118297ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ :1
+[  123348ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  123397ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  123882ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ http://localhost:3000/_next/static/chunks/node_modules_vgpu_dist_0atxy0q7bx1s-._.js:3293
+[  123892ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ http://localhost:3000/_next/static/chunks/node_modules_vgpu_dist_0atxy0q7bx1s-._.js:3293
+[  125008ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ :1
+[  130069ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  130090ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  130450ms] [INFO] Images loaded lazily and replaced with placeholders. Load events are deferred. See https://go.microsoft.com/fwlink/?linkid=2048113 @ http://localhost:3000/?tl=m390:1
+[  130658ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ http://localhost:3000/_next/static/chunks/node_modules_vgpu_dist_0atxy0q7bx1s-._.js:3293
+[  130669ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ http://localhost:3000/_next/static/chunks/node_modules_vgpu_dist_0atxy0q7bx1s-._.js:3293
+[  131081ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  131243ms] [LOG] [Fast Refresh] done in 298ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  131281ms] [WARNING] Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('https://www.youtube.com') does not match the recipient window's origin ('http://localhost:3000'). @ https://www.youtube.com/s/player/b485e332/www-widgetapi.vflset/www-widgetapi.js:164
+[  131761ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ :1
+[  136630ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  136676ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  137013ms] [INFO] Images loaded lazily and replaced with placeholders. Load events are deferred. See https://go.microsoft.com/fwlink/?linkid=2048113 @ http://localhost:3000/?tl=m360:1
+[  137193ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ http://localhost:3000/_next/static/chunks/node_modules_vgpu_dist_0atxy0q7bx1s-._.js:3293
+[  137202ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ http://localhost:3000/_next/static/chunks/node_modules_vgpu_dist_0atxy0q7bx1s-._.js:3293
+[  137562ms] [WARNING] Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('https://www.youtube.com') does not match the recipient window's origin ('http://localhost:3000'). @ https://www.youtube.com/s/player/b485e332/www-widgetapi.vflset/www-widgetapi.js:164
+[  138167ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ :1
+[  143391ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  143412ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  143984ms] [WARNING] You have Reduced Motion enabled on your device. Animations may not appear as expected.. For more information and steps for solving, visit https://motion.dev/troubleshooting/reduced-motion-disabled @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  144074ms] [ERROR] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+%s%s https://react.dev/link/hydration-mismatch 
+
+  ...
+    <SegmentViewNode type="page" pagePath="page.tsx">
+      <SegmentTrieNode>
+      <Home>
+        <main className="w-full fle...">
+          <SmoothScroll>
+          <Hero>
+          <Timeline>
+          <section>
+          ...
+            <ProductCollection products={[...]}>
+              <div className="flex min-h...">
+                <div className="flex min-h...">
+                  <div>
+                  <div ref={{current:null}} className="relative -...">
+                    <AnimatePresence mode="popLayout" initial={false} custom={0}>
+                      <PresenceChild isPresent={true} initial={false} custom={0} presenceAffectsLayout={true} ...>
+                        <PopChild pop={true} isPresent={true} anchorX="left" anchorY="top" root={undefined} ...>
+                          <PopChildMeasure isPresent={true} getElement={function getElement} sizeRef={{...}} pop={true}>
+                            <motion.ul custom={0} variants={undefined} initial="enter" animate="center" exit="exit" ...>
+                              <ul
+                                className="grid h-full gap-2 md:gap-3"
+                                style={{
++                                 gridTemplateColumns: "repeat(3, minmax(0, 1fr))"
++                                 gridTemplateRows: "repeat(2, minmax(0, 1fr))"
+-                                 grid-template-columns: "repeat(3, minmax(0px, 1fr))"
+-                                 grid-template-rows: "repeat(2, minmax(0px, 1fr))"
+-                                 opacity: "1"
+-                                 transform: "none"
+                                }}
+                                ref={function useMotionRef.useCallback}
+                              >
+                                <motion.li variants={undefined} className="min-h-0">
+                                  <li
+                                    className="min-h-0"
++                                   style={{}}
+-                                   style={{opacity:"1",transform:"none"}}
+                                    ref={function useMotionRef.useCallback}
+                                  >
+                                <motion.li variants={undefined} className="min-h-0">
+                                  <li
+                                    className="min-h-0"
++                                   style={{}}
+-                                   style={{opacity:"1",transform:"none"}}
+                                    ref={function useMotionRef.useCallback}
+                                  >
+                                <motion.li variants={undefined} className="min-h-0">
+                                  <li
+                                    className="min-h-0"
++                                   style={{}}
+-                                   style={{opacity:"1",transform:"none"}}
+                                    ref={function useMotionRef.useCallback}
+                                  >
+                                <motion.li variants={undefined} className="min-h-0">
+                                  <li
+                                    className="min-h-0"
++                                   style={{}}
+-                                   style={{opacity:"1",transform:"none"}}
+                                    ref={function useMotionRef.useCallback}
+                                  >
+                                <motion.li variants={undefined} className="min-h-0">
+                                  <li
+                                    className="min-h-0"
++                                   style={{}}
+-                                   style={{opacity:"1",transform:"none"}}
+                                    ref={function useMotionRef.useCallback}
+                                  >
+                                <motion.li variants={undefined} className="min-h-0">
+                                  <li
+                                    className="min-h-0"
++                                   style={{}}
+-                                   style={{opacity:"1",transform:"none"}}
+                                    ref={function useMotionRef.useCallback}
+                                  >
+                  ...
+                ...
+          ...
+ @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:996
+[  144098ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ http://localhost:3000/_next/static/chunks/node_modules_vgpu_dist_0atxy0q7bx1s-._.js:3293
+[  144110ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ http://localhost:3000/_next/static/chunks/node_modules_vgpu_dist_0atxy0q7bx1s-._.js:3293
+[  144576ms] [WARNING] Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('https://www.youtube.com') does not match the recipient window's origin ('http://localhost:3000'). @ https://www.youtube.com/s/player/b485e332/www-widgetapi.vflset/www-widgetapi.js:164
+[  145144ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ :1
+[  151794ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd002.webp&w=384&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?tl=rm1366:1
+[  151794ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fk-cl002.webp&w=384&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?tl=rm1366:1
+[  151794ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd002n.webp&w=384&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?tl=rm1366:1
+[  151794ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd003n.webp&w=384&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?tl=rm1366:1
+[  158005ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd002.webp&w=384&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?tl=rm1366:1
+[  158005ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fk-cl002.webp&w=384&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?tl=rm1366:1
+[  158006ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd002n.webp&w=384&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?tl=rm1366:1
+[  158006ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd003n.webp&w=384&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?tl=rm1366:1
+[  161740ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd002.webp&w=384&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?tl=rm1366:1
+[  161740ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fk-cl002.webp&w=384&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?tl=rm1366:1
+[  161740ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd002n.webp&w=384&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?tl=rm1366:1
+[  161740ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd003n.webp&w=384&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?tl=rm1366:1
+[  188717ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd002.webp&w=384&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?tl=rm1366:1
+[  188717ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fk-cl002.webp&w=384&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?tl=rm1366:1
+[  188717ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd002n.webp&w=384&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?tl=rm1366:1
+[  188717ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd003n.webp&w=384&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?tl=rm1366:1
+[  191574ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  191913ms] [LOG] [Fast Refresh] done in 178ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  193217ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  193280ms] [LOG] [Fast Refresh] done in 7ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  194703ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd002.webp&w=384&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?tl=rm1366:1
+[  194704ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fk-cl002.webp&w=384&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?tl=rm1366:1
+[  194704ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd002n.webp&w=384&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?tl=rm1366:1
+[  194704ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd003n.webp&w=384&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?tl=rm1366:1
+[  215831ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  215850ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  216517ms] [INFO] Images loaded lazily and replaced with placeholders. Load events are deferred. See https://go.microsoft.com/fwlink/?linkid=2048113 @ http://localhost:3000/?tm=390:1
+[  216716ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ http://localhost:3000/_next/static/chunks/node_modules_vgpu_dist_0atxy0q7bx1s-._.js:3293
+[  216725ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ http://localhost:3000/_next/static/chunks/node_modules_vgpu_dist_0atxy0q7bx1s-._.js:3293
+[  217366ms] [WARNING] Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('https://www.youtube.com') does not match the recipient window's origin ('http://localhost:3000'). @ https://www.youtube.com/s/player/b485e332/www-widgetapi.vflset/www-widgetapi.js:164
+[  218067ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ :1
+[  227255ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  227302ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  227607ms] [INFO] Images loaded lazily and replaced with placeholders. Load events are deferred. See https://go.microsoft.com/fwlink/?linkid=2048113 @ http://localhost:3000/?tm=360:1
+[  227806ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ http://localhost:3000/_next/static/chunks/node_modules_vgpu_dist_0atxy0q7bx1s-._.js:3293
+[  227817ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ http://localhost:3000/_next/static/chunks/node_modules_vgpu_dist_0atxy0q7bx1s-._.js:3293
+[  228340ms] [WARNING] Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('https://www.youtube.com') does not match the recipient window's origin ('http://localhost:3000'). @ https://www.youtube.com/s/player/b485e332/www-widgetapi.vflset/www-widgetapi.js:164
+[  228724ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ :1
+[  235390ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd002.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?tm=360:1
+[  235390ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd002n.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?tm=360:1
+[  235390ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd003n.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?tm=360:1
+[  235390ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fk-cl001.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?tm=360:1
+[  235390ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fk-cl002.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?tm=360:1
+[  241601ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd002.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?tm=360:1
+[  241601ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd002n.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?tm=360:1
+[  241601ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd003n.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?tm=360:1
+[  241601ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fk-cl001.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?tm=360:1
+[  241601ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fk-cl002.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?tm=360:1
+[  245329ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd002.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?tm=360:1
+[  245329ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd002n.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?tm=360:1
+[  245329ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd003n.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?tm=360:1
+[  245329ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fk-cl001.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?tm=360:1
+[  245329ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fk-cl002.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?tm=360:1
+[  272244ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd002.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?tm=360:1
+[  272244ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd002n.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?tm=360:1
+[  272244ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd003n.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?tm=360:1
+[  272244ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fk-cl001.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?tm=360:1
+[  272244ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fk-cl002.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?tm=360:1
+[  292279ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  292304ms] [LOG] [Fast Refresh] done in 15ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  292391ms] [LOG] [Fast Refresh] done in 15ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  292501ms] [LOG] [Fast Refresh] done in 15ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  293494ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  293547ms] [LOG] [Fast Refresh] done in 33ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  293614ms] [LOG] [Fast Refresh] done in 33ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  294636ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  294639ms] [ERROR] ./src/components/home/Timeline.tsx:129:10
+Error: the name `compact` is defined multiple times
+  127 |   // HP (< 768px): layar terlalu pendek untuk panel Tentang + kartu timeline sekaligus. P...
+  128 |   // di awal, lalu naik & memudar saat canting mulai berjalan, memberi timeline layar pen...
+> 129 |   const [compact, setCompact] = useState(false);
+      |          ^^^^^^^
+  130 |   useEffect(() => {
+  131 |     const mq = window.matchMedia("(max-width: 767px)");
+  132 |     const sync = () => setCompact(mq.matches);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./src/components/home/Timeline.tsx
+    ./src/app/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:996
+[  294639ms] [ERROR] ./src/components/home/Timeline.tsx:129:19
+Error: the name `setCompact` is defined multiple times
+  127 |   // HP (< 768px): layar terlalu pendek untuk panel Tentang + kartu timeline sekaligus. P...
+  128 |   // di awal, lalu naik & memudar saat canting mulai berjalan, memberi timeline layar pen...
+> 129 |   const [compact, setCompact] = useState(false);
+      |                   ^^^^^^^^^^
+  130 |   useEffect(() => {
+  131 |     const mq = window.matchMedia("(max-width: 767px)");
+  132 |     const sync = () => setCompact(mq.matches);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./src/components/home/Timeline.tsx
+    ./src/app/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:996
+[  294776ms] [ERROR] ./src/components/home/Timeline.tsx:129:10
+Error: the name `compact` is defined multiple times
+  127 |   // HP (< 768px): layar terlalu pendek untuk panel Tentang + kartu timeline sekaligus. P...
+  128 |   // di awal, lalu naik & memudar saat canting mulai berjalan, memberi timeline layar pen...
+> 129 |   const [compact, setCompact] = useState(false);
+      |          ^^^^^^^
+  130 |   useEffect(() => {
+  131 |     const mq = window.matchMedia("(max-width: 767px)");
+  132 |     const sync = () => setCompact(mq.matches);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./src/components/home/Timeline.tsx
+    ./src/app/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:996
+[  294776ms] [ERROR] ./src/components/home/Timeline.tsx:129:19
+Error: the name `setCompact` is defined multiple times
+  127 |   // HP (< 768px): layar terlalu pendek untuk panel Tentang + kartu timeline sekaligus. P...
+  128 |   // di awal, lalu naik & memudar saat canting mulai berjalan, memberi timeline layar pen...
+> 129 |   const [compact, setCompact] = useState(false);
+      |                   ^^^^^^^^^^
+  130 |   useEffect(() => {
+  131 |     const mq = window.matchMedia("(max-width: 767px)");
+  132 |     const sync = () => setCompact(mq.matches);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./src/components/home/Timeline.tsx
+    ./src/app/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:996
+[  294863ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  294917ms] [ERROR] ./src/components/home/Timeline.tsx:129:10
+Error: the name `compact` is defined multiple times
+  127 |   // HP (< 768px): layar terlalu pendek untuk panel Tentang + kartu timeline sekaligus. P...
+  128 |   // di awal, lalu naik & memudar saat canting mulai berjalan, memberi timeline layar pen...
+> 129 |   const [compact, setCompact] = useState(false);
+      |          ^^^^^^^
+  130 |   useEffect(() => {
+  131 |     const mq = window.matchMedia("(max-width: 767px)");
+  132 |     const sync = () => setCompact(mq.matches);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./src/components/home/Timeline.tsx
+    ./src/app/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:996
+[  294918ms] [ERROR] ./src/components/home/Timeline.tsx:129:19
+Error: the name `setCompact` is defined multiple times
+  127 |   // HP (< 768px): layar terlalu pendek untuk panel Tentang + kartu timeline sekaligus. P...
+  128 |   // di awal, lalu naik & memudar saat canting mulai berjalan, memberi timeline layar pen...
+> 129 |   const [compact, setCompact] = useState(false);
+      |                   ^^^^^^^^^^
+  130 |   useEffect(() => {
+  131 |     const mq = window.matchMedia("(max-width: 767px)");
+  132 |     const sync = () => setCompact(mq.matches);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./src/components/home/Timeline.tsx
+    ./src/app/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:996
+[  294980ms] [ERROR] ./src/components/home/Timeline.tsx:129:10
+Error: the name `compact` is defined multiple times
+  127 |   // HP (< 768px): layar terlalu pendek untuk panel Tentang + kartu timeline sekaligus. P...
+  128 |   // di awal, lalu naik & memudar saat canting mulai berjalan, memberi timeline layar pen...
+> 129 |   const [compact, setCompact] = useState(false);
+      |          ^^^^^^^
+  130 |   useEffect(() => {
+  131 |     const mq = window.matchMedia("(max-width: 767px)");
+  132 |     const sync = () => setCompact(mq.matches);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./src/components/home/Timeline.tsx
+    ./src/app/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:996
+[  294980ms] [ERROR] ./src/components/home/Timeline.tsx:129:19
+Error: the name `setCompact` is defined multiple times
+  127 |   // HP (< 768px): layar terlalu pendek untuk panel Tentang + kartu timeline sekaligus. P...
+  128 |   // di awal, lalu naik & memudar saat canting mulai berjalan, memberi timeline layar pen...
+> 129 |   const [compact, setCompact] = useState(false);
+      |                   ^^^^^^^^^^
+  130 |   useEffect(() => {
+  131 |     const mq = window.matchMedia("(max-width: 767px)");
+  132 |     const sync = () => setCompact(mq.matches);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./src/components/home/Timeline.tsx
+    ./src/app/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:996
+[  295002ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  295027ms] [ERROR] ./src/components/home/Timeline.tsx:129:10
+Error: the name `compact` is defined multiple times
+  127 |   // HP (< 768px): layar terlalu pendek untuk panel Tentang + kartu timeline sekaligus. P...
+  128 |   // di awal, lalu naik & memudar saat canting mulai berjalan, memberi timeline layar pen...
+> 129 |   const [compact, setCompact] = useState(false);
+      |          ^^^^^^^
+  130 |   useEffect(() => {
+  131 |     const mq = window.matchMedia("(max-width: 767px)");
+  132 |     const sync = () => setCompact(mq.matches);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./src/components/home/Timeline.tsx
+    ./src/app/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:996
+[  295028ms] [ERROR] ./src/components/home/Timeline.tsx:129:19
+Error: the name `setCompact` is defined multiple times
+  127 |   // HP (< 768px): layar terlalu pendek untuk panel Tentang + kartu timeline sekaligus. P...
+  128 |   // di awal, lalu naik & memudar saat canting mulai berjalan, memberi timeline layar pen...
+> 129 |   const [compact, setCompact] = useState(false);
+      |                   ^^^^^^^^^^
+  130 |   useEffect(() => {
+  131 |     const mq = window.matchMedia("(max-width: 767px)");
+  132 |     const sync = () => setCompact(mq.matches);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./src/components/home/Timeline.tsx
+    ./src/app/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:996
+[  295134ms] [ERROR] ./src/components/home/Timeline.tsx:129:10
+Error: the name `compact` is defined multiple times
+  127 |   // HP (< 768px): layar terlalu pendek untuk panel Tentang + kartu timeline sekaligus. P...
+  128 |   // di awal, lalu naik & memudar saat canting mulai berjalan, memberi timeline layar pen...
+> 129 |   const [compact, setCompact] = useState(false);
+      |          ^^^^^^^
+  130 |   useEffect(() => {
+  131 |     const mq = window.matchMedia("(max-width: 767px)");
+  132 |     const sync = () => setCompact(mq.matches);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./src/components/home/Timeline.tsx
+    ./src/app/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:996
+[  295135ms] [ERROR] ./src/components/home/Timeline.tsx:129:19
+Error: the name `setCompact` is defined multiple times
+  127 |   // HP (< 768px): layar terlalu pendek untuk panel Tentang + kartu timeline sekaligus. P...
+  128 |   // di awal, lalu naik & memudar saat canting mulai berjalan, memberi timeline layar pen...
+> 129 |   const [compact, setCompact] = useState(false);
+      |                   ^^^^^^^^^^
+  130 |   useEffect(() => {
+  131 |     const mq = window.matchMedia("(max-width: 767px)");
+  132 |     const sync = () => setCompact(mq.matches);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./src/components/home/Timeline.tsx
+    ./src/app/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:996
+[  295241ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  295242ms] [ERROR] ./src/components/home/Timeline.tsx:129:10
+Error: the name `compact` is defined multiple times
+  127 |   // HP (< 768px): layar terlalu pendek untuk panel Tentang + kartu timeline sekaligus. P...
+  128 |   // di awal, lalu naik & memudar saat canting mulai berjalan, memberi timeline layar pen...
+> 129 |   const [compact, setCompact] = useState(false);
+      |          ^^^^^^^
+  130 |   useEffect(() => {
+  131 |     const mq = window.matchMedia("(max-width: 767px)");
+  132 |     const sync = () => setCompact(mq.matches);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./src/components/home/Timeline.tsx
+    ./src/app/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:996
+[  295242ms] [ERROR] ./src/components/home/Timeline.tsx:129:19
+Error: the name `setCompact` is defined multiple times
+  127 |   // HP (< 768px): layar terlalu pendek untuk panel Tentang + kartu timeline sekaligus. P...
+  128 |   // di awal, lalu naik & memudar saat canting mulai berjalan, memberi timeline layar pen...
+> 129 |   const [compact, setCompact] = useState(false);
+      |                   ^^^^^^^^^^
+  130 |   useEffect(() => {
+  131 |     const mq = window.matchMedia("(max-width: 767px)");
+  132 |     const sync = () => setCompact(mq.matches);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./src/components/home/Timeline.tsx
+    ./src/app/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:996
+[  295366ms] [ERROR] ./src/components/home/Timeline.tsx:129:10
+Error: the name `compact` is defined multiple times
+  127 |   // HP (< 768px): layar terlalu pendek untuk panel Tentang + kartu timeline sekaligus. P...
+  128 |   // di awal, lalu naik & memudar saat canting mulai berjalan, memberi timeline layar pen...
+> 129 |   const [compact, setCompact] = useState(false);
+      |          ^^^^^^^
+  130 |   useEffect(() => {
+  131 |     const mq = window.matchMedia("(max-width: 767px)");
+  132 |     const sync = () => setCompact(mq.matches);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./src/components/home/Timeline.tsx
+    ./src/app/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:996
+[  295367ms] [ERROR] ./src/components/home/Timeline.tsx:129:19
+Error: the name `setCompact` is defined multiple times
+  127 |   // HP (< 768px): layar terlalu pendek untuk panel Tentang + kartu timeline sekaligus. P...
+  128 |   // di awal, lalu naik & memudar saat canting mulai berjalan, memberi timeline layar pen...
+> 129 |   const [compact, setCompact] = useState(false);
+      |                   ^^^^^^^^^^
+  130 |   useEffect(() => {
+  131 |     const mq = window.matchMedia("(max-width: 767px)");
+  132 |     const sync = () => setCompact(mq.matches);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./src/components/home/Timeline.tsx
+    ./src/app/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:996
+[  295475ms] [ERROR] ./src/components/home/Timeline.tsx:129:10
+Error: the name `compact` is defined multiple times
+  127 |   // HP (< 768px): layar terlalu pendek untuk panel Tentang + kartu timeline sekaligus. P...
+  128 |   // di awal, lalu naik & memudar saat canting mulai berjalan, memberi timeline layar pen...
+> 129 |   const [compact, setCompact] = useState(false);
+      |          ^^^^^^^
+  130 |   useEffect(() => {
+  131 |     const mq = window.matchMedia("(max-width: 767px)");
+  132 |     const sync = () => setCompact(mq.matches);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./src/components/home/Timeline.tsx
+    ./src/app/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:996
+[  295475ms] [ERROR] ./src/components/home/Timeline.tsx:129:19
+Error: the name `setCompact` is defined multiple times
+  127 |   // HP (< 768px): layar terlalu pendek untuk panel Tentang + kartu timeline sekaligus. P...
+  128 |   // di awal, lalu naik & memudar saat canting mulai berjalan, memberi timeline layar pen...
+> 129 |   const [compact, setCompact] = useState(false);
+      |                   ^^^^^^^^^^
+  130 |   useEffect(() => {
+  131 |     const mq = window.matchMedia("(max-width: 767px)");
+  132 |     const sync = () => setCompact(mq.matches);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./src/components/home/Timeline.tsx
+    ./src/app/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:996
+[  295584ms] [ERROR] ./src/components/home/Timeline.tsx:129:10
+Error: the name `compact` is defined multiple times
+  127 |   // HP (< 768px): layar terlalu pendek untuk panel Tentang + kartu timeline sekaligus. P...
+  128 |   // di awal, lalu naik & memudar saat canting mulai berjalan, memberi timeline layar pen...
+> 129 |   const [compact, setCompact] = useState(false);
+      |          ^^^^^^^
+  130 |   useEffect(() => {
+  131 |     const mq = window.matchMedia("(max-width: 767px)");
+  132 |     const sync = () => setCompact(mq.matches);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./src/components/home/Timeline.tsx
+    ./src/app/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:996
+[  295584ms] [ERROR] ./src/components/home/Timeline.tsx:129:19
+Error: the name `setCompact` is defined multiple times
+  127 |   // HP (< 768px): layar terlalu pendek untuk panel Tentang + kartu timeline sekaligus. P...
+  128 |   // di awal, lalu naik & memudar saat canting mulai berjalan, memberi timeline layar pen...
+> 129 |   const [compact, setCompact] = useState(false);
+      |                   ^^^^^^^^^^
+  130 |   useEffect(() => {
+  131 |     const mq = window.matchMedia("(max-width: 767px)");
+  132 |     const sync = () => setCompact(mq.matches);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./src/components/home/Timeline.tsx
+    ./src/app/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:996
+[  295716ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  295738ms] ReferenceError: ABOUT_OUT is not defined
+    at Timeline (http://localhost:3000/_next/static/chunks/src_0fh69dej1012f._.js?id=%255Bproject%255D/src/components/home/Timeline.tsx+%255Bapp-client%255D+(ecmascript):261:9)
+    at Object.react_stack_bottom_frame (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15013:24)
+    at renderWithHooks (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:4451:24)
+    at updateFunctionComponent (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:5923:21)
+    at beginWork (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:6524:540)
+    at runWithFiberInDEV (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:777:74)
+    at performUnitOfWork (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:9440:97)
+    at workLoopSync (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:9334:40)
+    at renderRootSync (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:9318:13)
+    at performWorkOnRoot (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:8984:47)
+    at performSyncWorkOnRoot (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:10148:9)
+    at flushSyncWorkAcrossRoots_impl (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:10064:316)
+    at flushSyncWork$1 (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:9118:86)
+    at Object.scheduleRefresh (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:82:13)
+    at http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_1amofcmz--cdp._.js:405:33
+    at Set.forEach (<anonymous>)
+    at Object.performReactRefresh (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_1amofcmz--cdp._.js:398:38)
+    at applyUpdate (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_1amofcmz--cdp._.js:138:31)
+    at http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_1amofcmz--cdp._.js:146:13
+[  295779ms] [LOG] [Fast Refresh] done in 74ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  295854ms] [LOG] [Fast Refresh] done in 74ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  295939ms] [LOG] [Fast Refresh] done in 74ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  296259ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  296329ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  296481ms] ReferenceError: ABOUT_OUT is not defined
+    at Timeline (http://localhost:3000/_next/static/chunks/src_0fh69dej1012f._.js:7961:9)
+    at Object.react_stack_bottom_frame (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15013:24)
+    at renderWithHooks (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:4451:24)
+    at updateFunctionComponent (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:5923:21)
+    at beginWork (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:6524:540)
+    at runWithFiberInDEV (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:777:74)
+    at performUnitOfWork (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:9440:97)
+    at workLoopConcurrentByScheduler (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:9436:58)
+    at renderRootConcurrent (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:9419:71)
+    at performWorkOnRoot (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:8947:150)
+    at performWorkOnRootViaSchedulerTask (http://localhost:3000/_next/static/chunks/1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:10140:9)
+    at MessagePort.performWorkUntilDeadline (http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_1amofcmz--cdp._.js:1864:64)
+[  297211ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  297215ms] [WARNING] [Fast Refresh] performing full reload because your application had an unrecoverable error @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  297288ms] [LOG] [Fast Refresh] done in 16ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  297372ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  297434ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  297830ms] [INFO] Images loaded lazily and replaced with placeholders. Load events are deferred. See https://go.microsoft.com/fwlink/?linkid=2048113 @ http://localhost:3000/?tm=360:1
+[  298067ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ http://localhost:3000/_next/static/chunks/node_modules_vgpu_dist_0atxy0q7bx1s-._.js:3293
+[  298082ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ http://localhost:3000/_next/static/chunks/node_modules_vgpu_dist_0atxy0q7bx1s-._.js:3293
+[  299592ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  299646ms] [LOG] [Fast Refresh] done in 74ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  299717ms] [LOG] [Fast Refresh] done in 74ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  299823ms] [LOG] [Fast Refresh] done in 74ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  300539ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ :1
+[  301145ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  301210ms] [LOG] [Fast Refresh] done in 49ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  301265ms] [LOG] [Fast Refresh] done in 49ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  301339ms] [LOG] [Fast Refresh] done in 49ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  309311ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd002.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?tm=360:1
+[  309311ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd002n.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?tm=360:1
+[  309311ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd003n.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?tm=360:1
+[  309311ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fk-cl001.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?tm=360:1
+[  309311ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fk-cl002.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?tm=360:1
+[  309311ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fb-kc001.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?tm=360:1
+[  318493ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  318510ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  318994ms] [INFO] Images loaded lazily and replaced with placeholders. Load events are deferred. See https://go.microsoft.com/fwlink/?linkid=2048113 @ http://localhost:3000/?tm=390:1
+[  319211ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ http://localhost:3000/_next/static/chunks/node_modules_vgpu_dist_0atxy0q7bx1s-._.js:3293
+[  319222ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ http://localhost:3000/_next/static/chunks/node_modules_vgpu_dist_0atxy0q7bx1s-._.js:3293
+[  320303ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ :1
+[  326976ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd002.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?tm=390:1
+[  326976ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd002n.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?tm=390:1
+[  326976ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd003n.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?tm=390:1
+[  326976ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fk-cl001.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?tm=390:1
+[  326976ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fk-cl002.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?tm=390:1
+[  331462ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  331482ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  331710ms] [INFO] Images loaded lazily and replaced with placeholders. Load events are deferred. See https://go.microsoft.com/fwlink/?linkid=2048113 @ http://localhost:3000/?tm=360:1
+[  331914ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ http://localhost:3000/_next/static/chunks/node_modules_vgpu_dist_0atxy0q7bx1s-._.js:3293
+[  331927ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ http://localhost:3000/_next/static/chunks/node_modules_vgpu_dist_0atxy0q7bx1s-._.js:3293
+[  332931ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ :1
+[  339710ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd002.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?tm=360:1
+[  339710ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd002n.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?tm=360:1
+[  339710ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd003n.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?tm=360:1
+[  339711ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fk-cl001.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?tm=360:1
+[  339711ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fk-cl002.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?tm=360:1
+[  339711ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fb-kc001.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?tm=360:1
+[  345773ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd002.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?tm=360:1
+[  345773ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd002n.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?tm=360:1
+[  345773ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd003n.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?tm=360:1
+[  345773ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fk-cl001.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?tm=360:1
+[  345773ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fk-cl002.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?tm=360:1
+[  345773ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fb-kc001.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?tm=360:1
+[  349824ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd002.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?tm=360:1
+[  349824ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd002n.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?tm=360:1
+[  349824ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fa-sd003n.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?tm=360:1
+[  349824ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fk-cl001.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?tm=360:1
+[  349824ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fk-cl002.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?tm=360:1
+[  349824ms] [WARNING] The resource http://localhost:3000/_next/image?url=%2Fproducts%2Fb-kc001.webp&w=256&q=75 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/?tm=360:1
+[  363725ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  363749ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  365049ms] [INFO] Images loaded lazily and replaced with placeholders. Load events are deferred. See https://go.microsoft.com/fwlink/?linkid=2048113 @ http://localhost:3000/?tl=d1440:1
+[  365271ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ http://localhost:3000/_next/static/chunks/node_modules_vgpu_dist_0atxy0q7bx1s-._.js:3293
+[  365281ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ http://localhost:3000/_next/static/chunks/node_modules_vgpu_dist_0atxy0q7bx1s-._.js:3293
+[  365980ms] [WARNING] Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('https://www.youtube.com') does not match the recipient window's origin ('http://localhost:3000'). @ https://www.youtube.com/s/player/b485e332/www-widgetapi.vflset/www-widgetapi.js:164
+[  366347ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  366522ms] [LOG] [Fast Refresh] done in 282ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  366668ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ :1
+[  371659ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  371707ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  372140ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ http://localhost:3000/_next/static/chunks/node_modules_vgpu_dist_0atxy0q7bx1s-._.js:3293
+[  372151ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ http://localhost:3000/_next/static/chunks/node_modules_vgpu_dist_0atxy0q7bx1s-._.js:3293
+[  373520ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ :1
+[  378388ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  378404ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  378855ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ http://localhost:3000/_next/static/chunks/node_modules_vgpu_dist_0atxy0q7bx1s-._.js:3293
+[  378866ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ http://localhost:3000/_next/static/chunks/node_modules_vgpu_dist_0atxy0q7bx1s-._.js:3293
+[  379989ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ :1
+[  385072ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  385113ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  385590ms] [INFO] Images loaded lazily and replaced with placeholders. Load events are deferred. See https://go.microsoft.com/fwlink/?linkid=2048113 @ http://localhost:3000/?tl=m390:1
+[  385797ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ http://localhost:3000/_next/static/chunks/node_modules_vgpu_dist_0atxy0q7bx1s-._.js:3293
+[  385807ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ http://localhost:3000/_next/static/chunks/node_modules_vgpu_dist_0atxy0q7bx1s-._.js:3293
+[  386763ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ :1
+[  391673ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  391692ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  392011ms] [INFO] Images loaded lazily and replaced with placeholders. Load events are deferred. See https://go.microsoft.com/fwlink/?linkid=2048113 @ http://localhost:3000/?tl=m360:1
+[  392190ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ http://localhost:3000/_next/static/chunks/node_modules_vgpu_dist_0atxy0q7bx1s-._.js:3293
+[  392200ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ http://localhost:3000/_next/static/chunks/node_modules_vgpu_dist_0atxy0q7bx1s-._.js:3293
+[  392727ms] [WARNING] Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('https://www.youtube.com') does not match the recipient window's origin ('http://localhost:3000'). @ https://www.youtube.com/s/player/b485e332/www-widgetapi.vflset/www-widgetapi.js:164
+[  393422ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ :1
+[  398270ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  398310ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  398607ms] [WARNING] You have Reduced Motion enabled on your device. Animations may not appear as expected.. For more information and steps for solving, visit https://motion.dev/troubleshooting/reduced-motion-disabled @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:720
+[  398704ms] [ERROR] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+%s%s https://react.dev/link/hydration-mismatch 
+
+  ...
+    <SegmentViewNode type="page" pagePath="page.tsx">
+      <SegmentTrieNode>
+      <Home>
+        <main className="w-full fle...">
+          <SmoothScroll>
+          <Hero>
+          <Timeline>
+          <section>
+          ...
+            <ProductCollection products={[...]}>
+              <div className="flex min-h...">
+                <div className="flex min-h...">
+                  <div>
+                  <div ref={{current:null}} className="relative -...">
+                    <AnimatePresence mode="popLayout" initial={false} custom={0}>
+                      <PresenceChild isPresent={true} initial={false} custom={0} presenceAffectsLayout={true} ...>
+                        <PopChild pop={true} isPresent={true} anchorX="left" anchorY="top" root={undefined} ...>
+                          <PopChildMeasure isPresent={true} getElement={function getElement} sizeRef={{...}} pop={true}>
+                            <motion.ul custom={0} variants={undefined} initial="enter" animate="center" exit="exit" ...>
+                              <ul
+                                className="grid h-full gap-2 md:gap-3"
+                                style={{
++                                 gridTemplateColumns: "repeat(3, minmax(0, 1fr))"
++                                 gridTemplateRows: "repeat(2, minmax(0, 1fr))"
+-                                 grid-template-columns: "repeat(3, minmax(0px, 1fr))"
+-                                 grid-template-rows: "repeat(2, minmax(0px, 1fr))"
+-                                 opacity: "1"
+-                                 transform: "none"
+                                }}
+                                ref={function useMotionRef.useCallback}
+                              >
+                                <motion.li variants={undefined} className="min-h-0">
+                                  <li
+                                    className="min-h-0"
++                                   style={{}}
+-                                   style={{opacity:"1",transform:"none"}}
+                                    ref={function useMotionRef.useCallback}
+                                  >
+                                <motion.li variants={undefined} className="min-h-0">
+                                  <li
+                                    className="min-h-0"
++                                   style={{}}
+-                                   style={{opacity:"1",transform:"none"}}
+                                    ref={function useMotionRef.useCallback}
+                                  >
+                                <motion.li variants={undefined} className="min-h-0">
+                                  <li
+                                    className="min-h-0"
++                                   style={{}}
+-                                   style={{opacity:"1",transform:"none"}}
+                                    ref={function useMotionRef.useCallback}
+                                  >
+                                <motion.li variants={undefined} className="min-h-0">
+                                  <li
+                                    className="min-h-0"
++                                   style={{}}
+-                                   style={{opacity:"1",transform:"none"}}
+                                    ref={function useMotionRef.useCallback}
+                                  >
+                                <motion.li variants={undefined} className="min-h-0">
+                                  <li
+                                    className="min-h-0"
++                                   style={{}}
+-                                   style={{opacity:"1",transform:"none"}}
+                                    ref={function useMotionRef.useCallback}
+                                  >
+                                <motion.li variants={undefined} className="min-h-0">
+                                  <li
+                                    className="min-h-0"
++                                   style={{}}
+-                                   style={{opacity:"1",transform:"none"}}
+                                    ref={function useMotionRef.useCallback}
+                                  >
+                  ...
+                ...
+          ...
+ @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_05y3oi5z9mc_3._.js:996
+[  398726ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ http://localhost:3000/_next/static/chunks/node_modules_vgpu_dist_0atxy0q7bx1s-._.js:3293
+[  398738ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ http://localhost:3000/_next/static/chunks/node_modules_vgpu_dist_0atxy0q7bx1s-._.js:3293
+[  399265ms] [WARNING] Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('https://www.youtube.com') does not match the recipient window's origin ('http://localhost:3000'). @ https://www.youtube.com/s/player/b485e332/www-widgetapi.vflset/www-widgetapi.js:164
+[  402062ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ :1

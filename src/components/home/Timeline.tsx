@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { motion, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
 
 // Sumber: infografis "10 Tahun Perjalanan Astoetik" (referensi_website.html#about-history).
 interface Stop {
@@ -40,7 +40,11 @@ const STOPS: Stop[] = [
   },
 ];
 
-const GROUND = "13vh"; // tinggi garis tanah dari bawah layar
+// Tinggi garis tanah dari bawah layar: 13% dari tinggi layar yang TERLIHAT.
+// Di HP, 100vh = tinggi saat address bar tersembunyi (lvh); selama address bar tampil, bagian bawah sejauh
+// (100lvh - 100svh) tertutup. Selisih itu ditambahkan supaya garis, tahun, dan canting tidak ikut tertutup.
+// Di desktop lvh = svh, jadi hasilnya tetap 13vh.
+const GROUND = "calc(13svh + 100lvh - 100svh)";
 
 function Card({ text, span, i }: { text: string; span?: string; i: number }) {
   // Satu warna seragam untuk semua kartu (tanpa lapisan kaca), supaya tidak ada yang tampak berbeda.
@@ -58,7 +62,9 @@ function Card({ text, span, i }: { text: string; span?: string; i: number }) {
   );
 }
 
-const TIP_X = "clamp(120px, 20vw, 340px)"; // posisi ujung canting di layar
+// Posisi ujung canting di layar. Batas bawah 72px (dulu 120px) supaya di HP canting tidak menimpa judul;
+// di layar >= 600px hasilnya tetap 20vw seperti sebelumnya.
+const TIP_X = "clamp(72px, 20vw, 340px)";
 
 // Gambar canting (public/home/canting.webp): ujung cucuk ada di (12.1%, 83.8%) gambar.
 const CANT_W = 220;
@@ -67,64 +73,55 @@ const TIP_FX = 0.121;
 const TIP_FY = 0.838;
 
 /** Canting yang "menulis" garis waktu: jejak malam tertinggal di kiri ujungnya. */
-function Canting({ progress }: { progress: MotionValue<number> }) {
+function Canting({ progress, still }: { progress: MotionValue<number>; still: boolean }) {
   const phase = useTransform(progress, (v) => v * Math.PI * 2 * 26);
+  // Goyangan kecil saat menulis; dimatikan bila pengguna meminta gerak berkurang.
   const tilt = useTransform(phase, (p) => Math.sin(p) * 3);
   const lift = useTransform(phase, (p) => Math.sin(p * 0.5) * 3);
 
   return (
     <>
       <div className="absolute left-0 h-[5px] rounded-r-full bg-hm-dark" style={{ bottom: GROUND, width: TIP_X }} aria-hidden />
-      <motion.img
-        src="/home/canting.webp"
-        alt=""
-        width={CANT_W}
-        height={CANT_H}
-        draggable={false}
-        className="pointer-events-none absolute max-w-none select-none"
-        style={{
-          width: CANT_W,
-          height: CANT_H,
-          left: `calc(${TIP_X} - ${Math.round(CANT_W * TIP_FX)}px)`,
-          bottom: `calc(${GROUND} - ${Math.round(CANT_H * (1 - TIP_FY))}px + 2px)`,
-          rotate: tilt,
-          y: lift,
-          transformOrigin: `${TIP_FX * 100}% ${TIP_FY * 100}%`,
-        }}
-      />
+      {/* Titik jangkar nol-ukuran tepat di ujung canting; di layar kecil canting diperkecil dari titik ini,
+          jadi ujungnya tetap menempel di garis. */}
+      <div className="pointer-events-none absolute size-0 origin-top-left max-md:scale-[0.6]" style={{ left: TIP_X, bottom: GROUND }} aria-hidden>
+        <motion.img
+          src="/home/canting.webp"
+          alt=""
+          width={CANT_W}
+          height={CANT_H}
+          draggable={false}
+          className="absolute max-w-none select-none"
+          style={{
+            width: CANT_W,
+            height: CANT_H,
+            left: -Math.round(CANT_W * TIP_FX),
+            top: -Math.round(CANT_H * TIP_FY) + 2,
+            rotate: still ? 0 : tilt,
+            y: still ? 0 : lift,
+            transformOrigin: `${TIP_FX * 100}% ${TIP_FY * 100}%`,
+          }}
+        />
+      </div>
     </>
   );
 }
 
-function StaticList() {
-  return (
-    <section id="sejarah" className="w-full bg-[url(/home/batik-bg.jpg)] bg-cover bg-center px-4 py-20 text-hm-deep md:px-6">
-      <h2 className="font-display text-5xl font-medium tracking-[-0.03em]">10 Tahun Perjalanan Astoetik</h2>
-      <div className="mt-10 space-y-10">
-        {STOPS.map((s) => (
-          <div key={s.year}>
-            <p className="font-display text-4xl text-hm-mid">{s.year}</p>
-            <ul className="mt-4 grid gap-3 md:grid-cols-2">
-              {s.items.map((it, i) => (
-                <Card key={it.text} {...it} i={i} />
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
 
 export function Timeline({ about }: { about?: ReactNode }) {
   const outer = useRef<HTMLElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const [shift, setShift] = useState(0);
+  const reduce = useReducedMotion() ?? false;
 
   const { scrollYProgress } = useScroll({ target: outer, offset: ["start start", "end end"] });
-  const progress = useSpring(scrollYProgress, { stiffness: 90, damping: 26, mass: 0.5 });
+  // Gerak timeline mengikuti scroll pengguna sendiri, jadi tetap aktif walau "kurangi gerak" menyala
+  // (Windows: animasi dimatikan). Bedanya hanya: tanpa efek pegas dan tanpa goyangan canting.
+  const smooth = useSpring(scrollYProgress, { stiffness: 90, damping: 26, mass: 0.5 });
+  const progress = reduce ? scrollYProgress : smooth;
   const x = useTransform(progress, [0, 1], [0, -shift]);
-  const bar = useTransform(progress, [0, 1], ["0%", "100%"]);
+  // scaleX (bukan width): hanya transform di compositor, tanpa layout ulang tiap frame.
+  const bar = progress;
 
   useEffect(() => {
     const measure = () => {
@@ -140,25 +137,21 @@ export function Timeline({ about }: { about?: ReactNode }) {
     };
   }, []);
 
-  // The pinned, one-screen layout needs room: 1024px wide and at least 640px tall, and motion allowed.
-  // Everything else (phones, tablets, short windows, reduced motion) gets the plain stacked layout.
-  // It is all CSS, so server and client render identical markup and nothing flashes or mismatches.
+  // Satu tampilan untuk semua layar (HP, tablet, laptop pendek, "kurangi gerak"): Tentang di atas,
+  // timeline canting di bawah, dalam satu layar yang dipin. Dulu layar < 1024x640 (mis. laptop 1366x768,
+  // atau 1080p dengan scaling 150%) dan "kurangi gerak" mendapat daftar statis tanpa animasi.
   return (
     <div id="tentang">
-    <div className="[@media(min-width:1024px)_and_(min-height:640px)]:hidden motion-reduce:block!">
-      {about}
-      <StaticList />
-    </div>
-    <section ref={outer} className="relative hidden h-[430vh] w-full bg-[#fbf6ee] text-hm-deep [@media(min-width:1024px)_and_(min-height:640px)]:block motion-reduce:hidden!">
-      <div className="sticky top-0 h-screen w-full overflow-hidden bg-[#fbf6ee] bg-[url(/home/batik-bg.jpg)] bg-cover bg-center">
+    <section ref={outer} className="relative h-[430vh] w-full bg-[#fbf6ee] text-hm-deep">
+      <div className="sticky top-0 h-screen w-full overflow-hidden bg-[#fbf6ee] bg-[url(/home/batik-bg-blur.jpg)] bg-cover bg-center">
         <div className="absolute inset-x-0 top-0 z-20 h-1 bg-hm-dark/10">
-          <motion.div className="h-full bg-hm-mid" style={{ width: bar }} />
+          <motion.div className="h-full w-full origin-left bg-hm-mid" style={{ scaleX: bar }} />
         </div>
 
-        {/* Atas: Tentang. Bawah: timeline. Satu layar. */}
+        {/* Atas: Tentang (selalu tampil, juga di HP). Bawah: timeline. Satu layar. */}
         <div className="absolute inset-x-0 top-0 z-10">{about}</div>
 
-        <motion.div ref={track} style={{ x }} className="absolute left-0 top-0 flex h-full w-max items-stretch pl-[36vw] pr-[40vw] md:pl-[32vw]">
+        <motion.div ref={track} style={{ x }} className="absolute left-0 top-0 flex h-full w-max items-stretch pl-[50vw] pr-[40vw] md:pl-[32vw]">
           {/* Garis tanah bermotif putus-putus: ikut bergeser, jadi terasa seperti berjalan */}
           <div
             className="absolute inset-x-0 h-[3px]"
@@ -168,9 +161,9 @@ export function Timeline({ about }: { about?: ReactNode }) {
             }}
           />
 
-          <div className="flex h-full w-[78vw] shrink-0 flex-col justify-end pr-8 md:w-[40vw]" style={{ paddingBottom: `calc(${GROUND} + 30px)` }}>
-            <p className="text-sm uppercase tracking-[0.25em] text-hm-mid">Jejak perjalanan</p>
-            <h2 className="mt-2 font-display text-4xl font-medium leading-[0.95] tracking-[-0.04em] md:text-6xl">
+          <div className="flex h-full w-[62vw] shrink-0 flex-col justify-end pr-8 md:w-[40vw]" style={{ paddingBottom: `calc(${GROUND} + 30px)` }}>
+            <p className="text-sm uppercase tracking-[0.25em] text-hm-mid max-md:text-xs">Jejak perjalanan</p>
+            <h2 className="mt-2 font-display text-4xl font-medium leading-[0.95] tracking-[-0.04em] max-md:text-[clamp(1.75rem,8vw,2.25rem)] md:text-6xl">
               10 Tahun
               <br />
               Perjalanan
@@ -206,7 +199,7 @@ export function Timeline({ about }: { about?: ReactNode }) {
           </div>
         </motion.div>
 
-        <Canting progress={progress} />
+        <Canting progress={progress} still={reduce} />
       </div>
     </section>
     </div>

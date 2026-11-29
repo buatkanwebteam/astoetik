@@ -1,5 +1,6 @@
 import type { Product, ProductFaq } from "@/types";
 import { formatRupiah } from "@/lib/format";
+import { WARRANTY_STATEMENT } from "@/lib/warranty";
 
 // Deterministic chatbot used when GEMINI_API_KEY is not set. It only answers
 // from the product's own data/FAQ, mirroring the real bot's guardrails.
@@ -18,7 +19,7 @@ function tokens(text: string): string[] {
 
 const SAFETY = "Ingat: cabut steker sebelum membersihkan, jangan sentuh bagian yang panas, dan jauhkan dari air serta anak-anak.";
 const NEED_SAFETY = /(panas|listrik|bersih|cuci|perbaik|bongkar|rusak|aman|steker|kabel|nyala|mati)/i;
-const PRODUCT_HINT = /(kompor|canting|malam|lilin|batik|wajan|daya|watt|volt|tegangan|harga|bahan|ukuran|tinggi|diameter|berat|sni|tkdn|garansi|stok|beli|pakai|guna|nyala|mati|panas|bersih|suhu|kirim|ongkir|isi|kardus|nyamplung|cucuk|baterai|steker|kabel|listrik|aman|rusak)/i;
+const PRODUCT_HINT = /(kompor|canting|malam|lilin|batik|wajan|daya|watt|volt|tegangan|harga|bahan|ukuran|tinggi|diameter|berat|sni|tkdn|garansi|klaim|stok|beli|pakai|guna|nyala|mati|panas|bersih|suhu|kirim|ongkir|isi|kardus|nyamplung|cucuk|baterai|steker|kabel|listrik|aman|rusak)/i;
 
 function spec(p: Product, re: RegExp): string | null {
   const hits = p.specs.filter((s) => re.test(s.label));
@@ -34,8 +35,11 @@ export function mockChatAnswer(product: Product, faqs: ProductFaq[], question: s
   if (!PRODUCT_HINT.test(q)) {
     return `Maaf, saya hanya bisa menjawab pertanyaan tentang ${product.name}. Silakan tanya soal spesifikasi, cara pakai, atau perawatannya.`;
   }
-  if (/(garansi|stok|ongkir|kirim|diskon|promo|cicil)/i.test(q)) {
-    return "Untuk info stok, garansi, ongkir, dan promo, saya belum punya datanya. Silakan hubungi CS Astoetik lewat tombol WhatsApp di bawah, ya.";
+  if (/garansi|klaim/i.test(q)) {
+    return `${WARRANTY_STATEMENT} Status garansi unit Anda bisa dicek dengan memindai QR pada unit. Untuk klaim garansi, hubungi CS Astoetik lewat tombol WhatsApp di bawah dengan menyertakan kode model atau nomor seri, ya.`;
+  }
+  if (/(stok|ongkir|kirim|diskon|promo|cicil)/i.test(q)) {
+    return "Untuk info stok, ongkir, dan promo, saya belum punya datanya. Silakan hubungi CS Astoetik lewat tombol WhatsApp di bawah, ya.";
   }
   if (/(harga|berapa duit|biaya)/i.test(q)) {
     return `Harga katalog ${product.name} adalah ${formatRupiah(product.price)}. Harga di marketplace bisa berbeda; cek tombol "Beli di Marketplace" atau tanya CS via WhatsApp.`;

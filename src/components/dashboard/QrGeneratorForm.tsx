@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { FaDownload, FaQrcode, FaSpinner } from "react-icons/fa6";
 import { todayWib } from "@/lib/units";
+import { WARRANTY_MONTHS } from "@/lib/warranty";
 import { Select } from "./Select";
 
 export interface QrFormProduct {
@@ -34,7 +35,7 @@ export function QrGeneratorForm({ products }: { products: QrFormProduct[] }) {
   const serial = current?.nextSerial ?? "0001";
   const [date, setDate] = useState(todayWib());
   const [qty, setQty] = useState("1");
-  const [warranty, setWarranty] = useState("12");
+  const [warranty, setWarranty] = useState(String(WARRANTY_MONTHS));
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [made, setMade] = useState<Made[]>([]);

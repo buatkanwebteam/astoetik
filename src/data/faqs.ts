@@ -1,6 +1,7 @@
 import type { Product, ProductFaq } from "../types";
 import { PRODUCTS } from "./products";
 import { FAQ_PDF, pdfQuestions } from "./faq-pdf";
+import { WARRANTY_STATEMENT } from "../lib/warranty";
 
 type QA = [question: string, answer: string];
 
@@ -146,7 +147,7 @@ function generatedFaqs(p: Product): QA[] {
   ]);
   out.push([
     "Bagaimana menanyakan stok, garansi, atau cara pembelian?",
-    "Untuk stok, garansi, dan pembelian, silakan hubungi CS Astoetik melalui tombol WhatsApp di halaman ini atau beli lewat marketplace.",
+    `${WARRANTY_STATEMENT} Untuk klaim garansi, stok, dan pembelian, silakan hubungi CS Astoetik melalui tombol WhatsApp di halaman ini atau beli lewat marketplace.`,
   ]);
   return out;
 }

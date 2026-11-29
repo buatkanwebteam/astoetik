@@ -1,14 +1,25 @@
 "use client";
 
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import Link from "next/link";
-import { useMemo, useRef, useState } from "react";
-import { FaChevronLeft, FaChevronRight, FaWhatsapp } from "react-icons/fa6";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { createPortal, preload } from "react-dom";
+import { AnimatePresence, motion, useReducedMotion, type Variants } from "framer-motion";
+import { FaChevronDown, FaChevronLeft, FaChevronRight, FaSliders, FaWhatsapp, FaXmark } from "react-icons/fa6";
 import { formatRupiah, waLink, WA_NUMBER } from "@/lib/format";
 import type { Product, ProductCategory } from "@/types";
 
-const TABS: { key: "all" | ProductCategory; label: string }[] = [
-  { key: "all", label: "Semua Produk" },
+// Katalog ala referensi (public/referensi_produk.jpeg), dibalik: katalog di kiri, pilihan di kanan.
+// Tinggi section tidak pernah berubah: katalog dipecah per halaman (jumlah kolom/baris mengikuti
+// ruang yang tersedia), dan panel pilihan menggulir di dalam dirinya sendiri.
+
+type CategoryKey = "all" | ProductCategory;
+type PriceKey = "all" | "low" | "mid" | "high";
+type CertKey = "sni" | "tkdn";
+type SortKey = "default" | "price-asc" | "price-desc" | "name";
+
+const CATEGORIES: { key: CategoryKey; label: string }[] = [
+  { key: "all", label: "Semua" },
   { key: "kompor", label: "Kompor" },
   { key: "kompor-cap", label: "Kompor Cap" },
   { key: "canting", label: "Canting" },
@@ -19,6 +30,25 @@ const CATEGORY_LABEL: Record<ProductCategory, string> = {
   "kompor-cap": "Kompor Cap",
   canting: "Canting",
 };
+
+const PRICES: { key: PriceKey; label: string; test: (n: number) => boolean }[] = [
+  { key: "all", label: "Semua harga", test: () => true },
+  { key: "low", label: "< Rp250rb", test: (n) => n < 250_000 },
+  { key: "mid", label: "Rp250rb – Rp350rb", test: (n) => n >= 250_000 && n <= 350_000 },
+  { key: "high", label: "> Rp350rb", test: (n) => n > 350_000 },
+];
+
+const CERTS: { key: CertKey; label: string; test: (p: Product) => boolean }[] = [
+  { key: "sni", label: "Bersertifikat SNI", test: (p) => p.sni },
+  { key: "tkdn", label: "Memiliki TKDN", test: (p) => !!p.tkdn },
+];
+
+const SORTS: { key: SortKey; label: string }[] = [
+  { key: "default", label: "Rekomendasi" },
+  { key: "price-asc", label: "Harga terendah" },
+  { key: "price-desc", label: "Harga tertinggi" },
+  { key: "name", label: "Nama A–Z" },
+];
 
 const EXTERNAL_CATEGORIES = [
   "Pelatihan Batik",
@@ -37,139 +67,453 @@ const EXTERNAL_CATEGORIES = [
   "Sertifikasi Uji Kompetensi BNSP",
 ];
 
-/** Kartu kaca (glossy) di atas latar krem. */
+const chip = (on: boolean) =>
+  `inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1 text-xs font-medium transition duration-200 ${
+    on ? "border-hm-dark bg-hm-dark text-white" : "border-hm-dark/15 bg-white/70 text-hm-dark hover:border-hm-dark/40 hover:bg-white"
+  }`;
+
+const CARD_SIZES = "(max-width: 768px) 45vw, 22vw";
+
+/** Kartu produk: foto di bidang terang, label sertifikasi kiri atas, WhatsApp kanan atas, nama + harga di bawah. */
 function Card({ p }: { p: Product }) {
+  const badge = p.sni ? "SNI" : p.tkdn ? `TKDN ${p.tkdn}` : null;
+  const photos = p.gallery.length ? p.gallery : [p.image];
+  const [shot, setShot] = useState(0);
+  const step = (d: number) => setShot((v) => (v + d + photos.length) % photos.length);
+  // Panah muncul saat hover (desktop); di layar sentuh selalu terlihat.
+  const arrow =
+    "absolute top-1/2 z-10 grid size-7 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-hm-dark shadow-sm ring-1 ring-black/5 transition hover:bg-hm-dark hover:text-white md:size-8 md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100 [@media(hover:none)]:opacity-100";
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl bg-gradient-to-br from-white/95 via-white/80 to-white/60 p-2 md:p-3 shadow-[0_8px_25px_rgba(62,36,20,0.07),0_2px_6px_rgba(62,36,20,0.04),inset_0_1px_0_rgba(255,255,255,1)] ring-1 ring-white/90 transition-[transform,box-shadow] duration-500 ease-out hover:-translate-y-1 hover:shadow-[0_16px_35px_rgba(62,36,20,0.11),0_4px_12px_rgba(62,36,20,0.06),inset_0_1px_0_rgba(255,255,255,1)]">
-      <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-1/3 bg-gradient-to-b from-white/50 to-transparent" />
-
-      <Link href={`/p/${p.code}`} aria-label={p.name} className="relative block aspect-[5/4] min-h-0 overflow-hidden rounded-2xl bg-white/70 md:aspect-auto md:flex-1">
-        <Image src={p.image} alt={p.name} fill sizes="(max-width: 1024px) 70vw, 25vw" className="scale-[1.03] object-cover transition duration-500 group-hover:scale-[1.08]" />
-      </Link>
-
-      <div className="relative px-1 pb-1 pt-2 md:pt-3">
-        <h3 className="line-clamp-2 text-sm font-semibold leading-snug text-[#141414] md:text-[15px]">{p.name}</h3>
-        <p className="mt-0.5 text-xs text-hm-muted">
-          {CATEGORY_LABEL[p.category]} <span className="mx-1 text-hm-gold">•</span>
-          <span className="font-mono">{p.code}</span>
-        </p>
-        <div className="mt-2 flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 md:mt-3">
-          <p className="text-sm font-semibold text-hm-dark md:text-base">{formatRupiah(p.price)}</p>
-          <div className="flex items-center gap-1.5">
-            <a
-              href={waLink(WA_NUMBER, `Halo Astoetik, saya ingin bertanya tentang ${p.name} (${p.code}).`)}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Chat WhatsApp tentang ${p.name}`}
-              className="grid size-8 place-items-center rounded-full bg-emerald-600 text-white shadow-md transition hover:bg-emerald-700 md:size-9"
-            >
-              <FaWhatsapp className="size-4" />
-            </a>
-            <Link href={`/p/${p.code}`} className="rounded-full bg-hm-dark px-3.5 py-1.5 text-xs font-medium text-white shadow-md transition hover:bg-hm-deep md:px-4 md:py-2">
-              Lihat
-            </Link>
+    <article className="group relative flex h-full min-h-0 flex-col rounded-2xl bg-white/75 p-1.5 shadow-[0_6px_18px_-10px_rgba(62,36,20,.25)] ring-1 ring-white transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_28px_-14px_rgba(62,36,20,.35)] md:p-2">
+      <div className="relative min-h-0 flex-1 overflow-hidden rounded-xl bg-[#f1ebe2]">
+        <Link href={`/p/${p.code}`} aria-label={p.name} className="absolute inset-0 block">
+          {/* Semua foto berjajar; geser dengan transform supaya transisinya halus. */}
+          <div className="flex h-full transition-transform duration-500 ease-out" style={{ transform: `translateX(-${shot * 100}%)` }}>
+            {photos.map((src, i) => (
+              <div key={src} className="relative h-full w-full shrink-0 overflow-hidden">
+                <Image
+                  src={src}
+                  alt={i ? `${p.name} (foto ${i + 1})` : p.name}
+                  fill
+                  sizes={CARD_SIZES}
+                  className="object-cover transition duration-500 group-hover:scale-[1.05]"
+                />
+              </div>
+            ))}
           </div>
-        </div>
+        </Link>
+        {photos.length > 1 && (
+          <>
+            <button type="button" onClick={() => step(-1)} aria-label={`Foto sebelumnya ${p.name}`} className={`${arrow} left-1.5 md:left-2`}>
+              <FaChevronLeft className="size-3" />
+            </button>
+            <button type="button" onClick={() => step(1)} aria-label={`Foto berikutnya ${p.name}`} className={`${arrow} right-1.5 md:right-2`}>
+              <FaChevronRight className="size-3" />
+            </button>
+            <div className="pointer-events-none absolute inset-x-0 bottom-2 z-10 flex justify-center gap-1">
+              {photos.map((src, i) => (
+                <span key={src} className={`h-1.5 rounded-full transition-all ${i === shot ? "w-4 bg-hm-dark" : "w-1.5 bg-hm-dark/30"}`} />
+              ))}
+            </div>
+          </>
+        )}
       </div>
+      {badge && (
+        <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-hm-dark/85 px-2 py-0.5 text-[10px] font-semibold text-white md:left-4 md:top-4 md:text-[11px]">
+          {badge}
+        </span>
+      )}
+      <a
+        href={waLink(WA_NUMBER, `Halo Astoetik, saya ingin bertanya tentang ${p.name} (${p.code}).`)}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Chat WhatsApp tentang ${p.name}`}
+        className="absolute right-3 top-3 grid size-7 place-items-center rounded-full bg-white/90 text-emerald-600 shadow-sm transition hover:bg-emerald-600 hover:text-white md:right-4 md:top-4 md:size-8"
+      >
+        <FaWhatsapp className="size-3.5 md:size-4" />
+      </a>
+      <Link href={`/p/${p.code}`} className="flex flex-col gap-0.5 px-1 pb-0.5 pt-2 md:flex-row md:items-start md:justify-between md:gap-2">
+        <span className="min-w-0">
+          <span className="line-clamp-1 text-xs font-medium text-[#141414] md:text-sm">{p.name}</span>
+          <span className="mt-0.5 block truncate text-[10px] text-hm-muted md:text-[11px]">
+            {CATEGORY_LABEL[p.category]} · <span className="font-mono">{p.code}</span>
+          </span>
+        </span>
+        <span className="shrink-0 text-xs font-semibold text-hm-dark md:text-sm">{formatRupiah(p.price)}</span>
+      </Link>
     </article>
   );
 }
 
-export function ProductCollection({ products }: { products: Product[] }) {
-  const [tab, setTab] = useState<(typeof TABS)[number]["key"]>("all");
-  const track = useRef<HTMLUListElement>(null);
+// Transisi ganti halaman: arah geser mengikuti tombol (1 = ke kanan/berikutnya, -1 = ke kiri, 0 = ganti filter).
+// Halaman lama keluar ke arah berlawanan sambil memudar, halaman baru masuk dengan pegas lembut,
+// dan kartunya muncul berurutan sedikit demi sedikit.
+const pageVariants: Variants = {
+  enter: (d: number) => ({ x: d ? `${d * 14}%` : 0, opacity: 0, scale: d ? 1 : 0.985 }),
+  center: {
+    x: 0,
+    opacity: 1,
+    scale: 1,
+    transition: { x: { type: "spring", stiffness: 260, damping: 30 }, opacity: { duration: 0.25 }, scale: { duration: 0.3 }, staggerChildren: 0.045 },
+  },
+  exit: (d: number) => ({ x: d ? `${-d * 14}%` : 0, opacity: 0, transition: { duration: 0.22, ease: "easeIn" } }),
+};
+const cardVariants: Variants = {
+  enter: { opacity: 0, y: 10 },
+  center: { opacity: 1, y: 0, transition: { duration: 0.35, ease: "easeOut" } },
+  exit: { opacity: 0 },
+};
 
-  const list = useMemo(() => (tab === "all" ? products : products.filter((p) => p.category === tab)), [products, tab]);
+function Group({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div className="border-b border-hm-dark/10 py-3 first:pt-0 last:border-0">
+      <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-hm-dark">{title}</p>
+      {children}
+    </div>
+  );
+}
+
+export function ProductCollection({ products }: { products: Product[] }) {
+  const [cat, setCat] = useState<CategoryKey>("all");
+  const [price, setPrice] = useState<PriceKey>("all");
+  const [certs, setCerts] = useState<CertKey[]>([]);
+  const [sort, setSort] = useState<SortKey>("default");
+  const [page, setPage] = useState(0);
+  const [dir, setDir] = useState(0);
+  const reduce = useReducedMotion();
+  const [drawer, setDrawer] = useState(false);
+  const [grid, setGrid] = useState({ cols: 3, rows: 2 });
+  const area = useRef<HTMLDivElement>(null);
+
+  // Kolom/baris mengikuti ukuran area katalog, jadi isi selalu muat tanpa menambah tinggi section.
+  useLayoutEffect(() => {
+    const el = area.current;
+    if (!el) return;
+    const fit = () => {
+      const { width, height } = el.getBoundingClientRect();
+      const cols = width >= 1150 ? 4 : width >= 560 ? 3 : 2;
+      const rows = height >= 380 ? 2 : 1;
+      setGrid((g) => (g.cols === cols && g.rows === rows ? g : { cols, rows }));
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
   const counts = useMemo(() => {
     const c: Record<string, number> = { all: products.length };
     for (const p of products) c[p.category] = (c[p.category] ?? 0) + 1;
     return c;
   }, [products]);
 
-  function slide(dir: 1 | -1) {
-    const el = track.current;
-    if (el) el.scrollBy({ left: dir * el.clientWidth, behavior: "smooth" });
-  }
+  const list = useMemo(() => {
+    const priceTest = PRICES.find((x) => x.key === price)!.test;
+    const out = products.filter(
+      (p) => (cat === "all" || p.category === cat) && priceTest(p.price) && certs.every((k) => CERTS.find((c) => c.key === k)!.test(p)),
+    );
+    if (sort === "price-asc") out.sort((a, b) => a.price - b.price);
+    else if (sort === "price-desc") out.sort((a, b) => b.price - a.price);
+    else if (sort === "name") out.sort((a, b) => a.name.localeCompare(b.name, "id"));
+    return out;
+  }, [products, cat, price, certs, sort]);
 
-  function pick(key: (typeof TABS)[number]["key"]) {
-    setTab(key);
-    track.current?.scrollTo({ left: 0 });
-  }
+  const perPage = grid.cols * grid.rows;
+  const pages = Math.max(1, Math.ceil(list.length / perPage));
+  const current = Math.min(page, pages - 1);
+  const shown = list.slice(current * perPage, current * perPage + perPage);
+  const active = cat !== "all" || price !== "all" || certs.length > 0;
 
-  const arrow = "grid size-11 shrink-0 place-items-center rounded-full bg-white/80 text-hm-dark shadow-md ring-1 ring-white transition hover:bg-hm-dark hover:text-white";
+  // Pindah halaman: arah transisi mengikuti tujuan (maju = dari kanan, mundur = dari kiri).
+  const goPage = (n: number) => {
+    if (n === current || n < 0 || n >= pages) return;
+    setDir(n > current ? 1 : -1);
+    setPage(n);
+  };
+  // Filter berubah: kembali ke halaman pertama, transisi pudar tanpa geser.
+  const change = <T,>(set: (v: T) => void) => (v: T) => {
+    set(v);
+    setDir(0);
+    setPage(0);
+  };
+  const reset = () => {
+    setCat("all");
+    setPrice("all");
+    setCerts([]);
+    setDir(0);
+    setPage(0);
+  };
+  // Pramuat foto utama halaman sebelum & sesudahnya, supaya saat transisi fotonya sudah siap (tidak muncul kosong).
+  useEffect(() => {
+    const near = [...list.slice((current + 1) * perPage, (current + 2) * perPage), ...list.slice(Math.max(0, (current - 1) * perPage), current * perPage)];
+    for (const p of near) {
+      const { props } = getImageProps({ src: p.image, alt: "", fill: true, sizes: CARD_SIZES });
+      preload(props.src, { as: "image", imageSrcSet: props.srcSet, imageSizes: props.sizes, fetchPriority: "low" });
+    }
+  }, [list, current, perPage]);
 
-  return (
-    <div className="flex min-h-0 flex-1 flex-col">
-      <div
-        role="tablist"
-        aria-label="Kategori produk"
-        className="mb-3 flex flex-wrap justify-center gap-1.5 md:mb-4 md:gap-2 px-1"
-      >
-        {TABS.filter((t) => counts[t.key]).map((t) => (
-          <button
-            key={t.key}
-            type="button"
-            role="tab"
-            aria-selected={tab === t.key}
-            onClick={() => pick(t.key)}
-            className={`whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-medium transition duration-300 md:px-5 md:py-2 md:text-sm ${
-              tab === t.key ? "border-hm-dark bg-hm-dark text-white shadow-md" : "border-hm-dark/20 bg-white/60 text-hm-dark hover:bg-white"
-            }`}
-          >
-            {t.label}
-            <span className={`ml-1.5 text-[11px] md:ml-2 md:text-xs ${tab === t.key ? "text-hm-gold" : "text-hm-muted"}`}>{counts[t.key]}</span>
-          </button>
-        ))}
+  // Kunci animasi: berubah saat halaman, filter, urutan, atau ukuran grid berubah.
+  const viewKey = `${current}|${cat}|${price}|${certs.join(",")}|${sort}|${perPage}`;
 
-        {EXTERNAL_CATEGORIES.map((cat) => (
-          <a
-            key={cat}
-            href="https://astoetik.co.id/"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`${cat} (Buka di astoetik.co.id)`}
-            className="group inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-hm-dark/20 bg-white/60 px-3 py-1.5 text-xs font-medium text-hm-dark transition duration-300 hover:border-hm-dark hover:bg-white hover:shadow-sm md:px-5 md:py-2 md:text-sm"
-          >
-            <span>{cat}</span>
-            <span className="text-[10px] text-hm-muted transition-colors group-hover:text-hm-dark md:text-xs" aria-hidden="true">
-              ↗
-            </span>
-          </a>
-        ))}
-      </div>
-
-      <div className="flex min-h-0 flex-1 items-center gap-3 md:items-stretch">
-        <button type="button" onClick={() => slide(-1)} aria-label="Geser ke kiri" className={`${arrow} self-center max-md:hidden`}>
-          <FaChevronLeft className="size-4" />
-        </button>
-        <ul
-          ref={track}
-          className="flex h-fit min-h-0 flex-1 snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth px-4 pb-3 pt-2 [scrollbar-width:none] md:h-auto md:gap-6 md:pb-4 md:pt-3 [&::-webkit-scrollbar]:hidden"
-        >
-          {list.map((p) => (
-            <li key={p.code} className="w-[56%] shrink-0 snap-start sm:w-[40%] lg:w-[calc((100%-4.5rem)/4)]">
-              <Card p={p} />
-            </li>
+  const filters = (
+    <>
+      <Group title="Kategori">
+        <div className="flex flex-wrap gap-1.5">
+          {CATEGORIES.filter((c) => counts[c.key]).map((c) => (
+            <button key={c.key} type="button" aria-pressed={cat === c.key} onClick={() => change(setCat)(c.key)} className={chip(cat === c.key)}>
+              {c.label}
+              <span className={cat === c.key ? "text-hm-gold" : "text-hm-muted"}>{counts[c.key]}</span>
+            </button>
           ))}
-        </ul>
-        <button type="button" onClick={() => slide(1)} aria-label="Geser ke kanan" className={`${arrow} self-center max-md:hidden`}>
-          <FaChevronRight className="size-4" />
-        </button>
-      </div>
-
-      {/* CTA Pelayanan Jasa */}
-      <div className="flex shrink-0 flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 pb-1 md:px-6">
-        <p className="text-sm font-medium text-[#141414] md:text-base">Butuh Pelayanan Jasa?</p>
+        </div>
+      </Group>
+      <Group title="Rentang harga">
+        <div className="flex flex-wrap gap-1.5">
+          {PRICES.map((x) => (
+            <button key={x.key} type="button" aria-pressed={price === x.key} onClick={() => change(setPrice)(x.key)} className={chip(price === x.key)}>
+              {x.label}
+            </button>
+          ))}
+        </div>
+      </Group>
+      <Group title="Sertifikasi">
+        <div className="flex flex-wrap gap-1.5">
+          {CERTS.map((c) => {
+            const on = certs.includes(c.key);
+            return (
+              <button
+                key={c.key}
+                type="button"
+                aria-pressed={on}
+                onClick={() => change(setCerts)(on ? certs.filter((k) => k !== c.key) : [...certs, c.key])}
+                className={chip(on)}
+              >
+                {c.label}
+              </button>
+            );
+          })}
+        </div>
+      </Group>
+      <Group title="Kategori lainnya">
+        <div className="flex flex-wrap gap-1.5">
+          {EXTERNAL_CATEGORIES.map((c) => (
+            <a
+              key={c}
+              href="https://astoetik.co.id/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${c} (Buka di astoetik.co.id)`}
+              className={`${chip(false)} group`}
+            >
+              {c}
+              <span aria-hidden className="text-[10px] text-hm-muted group-hover:text-hm-dark">
+                ↗
+              </span>
+            </a>
+          ))}
+        </div>
+      </Group>
+      <div className="pt-3">
+        <p className="text-sm font-medium text-[#141414]">Butuh Pelayanan Jasa?</p>
         <a
           href={waLink(WA_NUMBER, "Produk dan teknologi untuk membatik\nHalo ASTOETIK, saya ingin berkonsultasi tentang pelayanan jasa ASTOETIK. Mohon informasi layanan yang tersedia, biaya, dan prosedurnya")}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-4 py-1.5 text-xs font-semibold text-white shadow transition hover:bg-emerald-700 md:px-5 md:py-2 md:text-sm"
+          className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-4 py-2 text-xs font-semibold text-white shadow transition hover:bg-emerald-700"
         >
-          <FaWhatsapp className="size-3.5 md:size-4" />
+          <FaWhatsapp className="size-3.5" />
           Konsultasi via WhatsApp
         </a>
       </div>
+    </>
+  );
+
+  // Tombol pager: naik sedikit saat hover, mengecil saat ditekan, panah ikut menyorong ke arahnya.
+  const pagerBtn =
+    "grid size-9 place-items-center rounded-full bg-white/80 text-hm-dark shadow-sm ring-1 ring-white transition duration-300 ease-out enabled:hover:-translate-y-0.5 enabled:hover:bg-hm-dark enabled:hover:text-white enabled:hover:shadow-[0_8px_18px_-8px_rgba(62,36,20,.6)] enabled:active:translate-y-0 enabled:active:scale-90 enabled:active:duration-100 disabled:cursor-not-allowed disabled:opacity-35";
+
+  return (
+    <div className="flex min-h-0 flex-1 gap-4 lg:gap-6">
+      {/* Kiri: katalog */}
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+        <div className="mb-2 flex shrink-0 flex-wrap items-center justify-between gap-2 md:mb-3">
+          <p className="text-xs text-hm-muted md:text-sm">
+            {list.length ? (
+              <>
+                Menampilkan <span className="font-semibold text-hm-dark">{current * perPage + 1}–{current * perPage + shown.length}</span> dari{" "}
+                <span className="font-semibold text-hm-dark">{list.length}</span> produk
+              </>
+            ) : (
+              "Tidak ada produk yang cocok"
+            )}
+          </p>
+          <div className="flex items-center gap-2">
+            <label className="flex items-center gap-2 text-xs text-hm-muted md:text-sm">
+              <span className="max-sm:sr-only">Urutkan</span>
+              {/* Panah bawaan select dimatikan (menabrak tepi pill); diganti ikon sendiri dengan ruang yang cukup. */}
+              <span className="relative inline-flex">
+                <select
+                  value={sort}
+                  onChange={(e) => change(setSort)(e.target.value as SortKey)}
+                  className="cursor-pointer appearance-none rounded-full border border-hm-dark/15 bg-white/80 py-1.5 pl-3.5 pr-8 text-xs font-medium text-hm-dark outline-none focus-visible:ring-2 focus-visible:ring-hm-mid md:text-sm"
+                >
+                  {SORTS.map((s) => (
+                    <option key={s.key} value={s.key}>
+                      {s.label}
+                    </option>
+                  ))}
+                </select>
+                <FaChevronDown aria-hidden className="pointer-events-none absolute right-3 top-1/2 size-2.5 -translate-y-1/2 text-hm-dark/70" />
+              </span>
+            </label>
+            <button
+              type="button"
+              onClick={() => setDrawer(true)}
+              aria-haspopup="dialog"
+              className="relative inline-flex items-center gap-1.5 rounded-full bg-hm-dark px-3 py-1.5 text-xs font-medium text-white lg:hidden"
+            >
+              <FaSliders className="size-3" aria-hidden />
+              Filter
+              {active && <span aria-label="Filter aktif" className="absolute -right-0.5 -top-0.5 size-2.5 rounded-full bg-hm-gold ring-2 ring-white" />}
+            </button>
+          </div>
+        </div>
+
+        {/* -m-2 p-2: ruang untuk bayangan & efek hover kartu, karena area ini memotong halaman yang sedang bergeser. */}
+        <div ref={area} className="relative -m-2 min-h-0 flex-1 overflow-hidden p-2">
+          {shown.length ? (
+            <AnimatePresence mode="popLayout" initial={false} custom={reduce ? 0 : dir}>
+              <motion.ul
+                key={viewKey}
+                custom={reduce ? 0 : dir}
+                variants={reduce ? undefined : pageVariants}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                className="grid h-full gap-2 md:gap-3"
+                style={{ gridTemplateColumns: `repeat(${grid.cols}, minmax(0, 1fr))`, gridTemplateRows: `repeat(${grid.rows}, minmax(0, 1fr))` }}
+              >
+                {shown.map((p) => (
+                  <motion.li key={p.code} variants={reduce ? undefined : cardVariants} className="min-h-0">
+                    <Card p={p} />
+                  </motion.li>
+                ))}
+              </motion.ul>
+            </AnimatePresence>
+          ) : (
+            <div className="grid h-full place-items-center rounded-2xl bg-white/50 text-center ring-1 ring-white">
+              <div>
+                <p className="text-sm text-hm-muted">Belum ada produk untuk pilihan ini.</p>
+                <button type="button" onClick={reset} className="mt-3 rounded-full bg-hm-dark px-4 py-2 text-xs font-medium text-white">
+                  Atur ulang pilihan
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+
+        <div className="mt-2 flex shrink-0 items-center justify-center gap-3 md:mt-3">
+          <button type="button" onClick={() => goPage(current - 1)} disabled={current === 0} aria-label="Halaman sebelumnya" className={`group ${pagerBtn}`}>
+            <FaChevronLeft className="size-3.5 transition-transform duration-300 group-enabled:group-hover:-translate-x-0.5" />
+          </button>
+          <div className="flex items-center gap-1.5" role="tablist" aria-label="Pilih halaman">
+            {Array.from({ length: pages }, (_, n) => (
+              <button
+                key={n}
+                type="button"
+                role="tab"
+                aria-selected={n === current}
+                aria-label={`Halaman ${n + 1}`}
+                onClick={() => goPage(n)}
+                className={`h-2 rounded-full transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)] ${n === current ? "w-6 bg-hm-dark" : "w-2 bg-hm-dark/25 hover:bg-hm-dark/50"}`}
+              />
+            ))}
+          </div>
+          <button type="button" onClick={() => goPage(current + 1)} disabled={current >= pages - 1} aria-label="Halaman berikutnya" className={`group ${pagerBtn}`}>
+            <FaChevronRight className="size-3.5 transition-transform duration-300 group-enabled:group-hover:translate-x-0.5" />
+          </button>
+        </div>
+      </div>
+
+      {/* Kanan: pilihan (desktop). Menggulir di dalam panel agar tinggi section tetap. */}
+      <aside
+        data-lenis-prevent
+        aria-label="Pilihan katalog"
+        className="hidden w-[17rem] shrink-0 overflow-y-auto overscroll-contain rounded-3xl bg-white/60 p-4 shadow-[0_8px_24px_-14px_rgba(62,36,20,.3)] ring-1 ring-white [scrollbar-width:thin] lg:block xl:w-[19rem]"
+      >
+        <div className="mb-3 flex items-center justify-between">
+          <p className="font-display text-lg font-medium text-[#141414]">Pilihan</p>
+          {active && (
+            <button type="button" onClick={reset} className="text-xs text-hm-mid underline-offset-2 hover:underline">
+              Atur ulang
+            </button>
+          )}
+        </div>
+        {filters}
+      </aside>
+
+      <FilterDrawer open={drawer} onClose={() => setDrawer(false)} onReset={active ? reset : undefined} count={list.length}>
+        {filters}
+      </FilterDrawer>
     </div>
+  );
+}
+
+/** Panel pilihan untuk layar kecil: meluncur dari kanan, di atas halaman. */
+function FilterDrawer({
+  open,
+  onClose,
+  onReset,
+  count,
+  children,
+}: {
+  open: boolean;
+  onClose: () => void;
+  onReset?: () => void;
+  count: number;
+  children: React.ReactNode;
+}) {
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const onWide = () => mq.matches && onClose();
+    window.addEventListener("keydown", onKey);
+    mq.addEventListener("change", onWide);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      mq.removeEventListener("change", onWide);
+    };
+  }, [open, onClose]);
+
+  if (!open) return null;
+  return createPortal(
+    <div data-lenis-prevent role="dialog" aria-modal="true" aria-label="Pilihan katalog" className="fixed inset-0 z-[9999] flex justify-end bg-hm-deep/40" onClick={onClose}>
+      <div
+        className="flex h-full w-[min(20rem,88vw)] flex-col bg-[#fbf6ee] shadow-2xl motion-safe:animate-[drawer-in_.25s_ease-out]"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="flex items-center justify-between border-b border-hm-dark/10 px-4 py-3">
+          <p className="font-display text-lg font-medium text-[#141414]">Pilihan</p>
+          <div className="flex items-center gap-3">
+            {onReset && (
+              <button type="button" onClick={onReset} className="text-xs text-hm-mid hover:underline">
+                Atur ulang
+              </button>
+            )}
+            <button type="button" onClick={onClose} aria-label="Tutup" className="grid size-9 place-items-center rounded-full border border-hm-dark/20 bg-white">
+              <FaXmark className="size-4" />
+            </button>
+          </div>
+        </div>
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-3">{children}</div>
+        <div className="border-t border-hm-dark/10 p-3">
+          <button type="button" onClick={onClose} className="w-full rounded-full bg-hm-dark py-2.5 text-sm font-medium text-white">
+            Lihat {count} produk
+          </button>
+        </div>
+      </div>
+    </div>,
+    document.body,
   );
 }

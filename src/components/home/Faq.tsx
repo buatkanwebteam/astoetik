@@ -4,6 +4,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { WordReveal } from "./motion";
 import { FaMinus, FaPlus } from "react-icons/fa6";
+import { WARRANTY_STATEMENT } from "@/lib/warranty";
 
 const ITEMS = [
   {
@@ -19,8 +20,12 @@ const ITEMS = [
     a: "Tidak. ASKA memberi langkah pengecekan awal. Untuk masalah teknis atau keselamatan, ikuti panduan resmi atau hubungi layanan Astoetik.",
   },
   {
+    q: "Berapa lama garansi produk Astoetik?",
+    a: `${WARRANTY_STATEMENT} Status garansi unit Anda bisa dicek dengan memindai QR pada produk.`,
+  },
+  {
     q: "Bagaimana cara mengajukan klaim garansi?",
-    a: "Hubungi Astoetik lewat WhatsApp dengan menyertakan kode model atau nomor seri. Pengajuan tidak otomatis berarti klaim disetujui; status garansi diperiksa pada data resmi.",
+    a: `${WARRANTY_STATEMENT} Hubungi Astoetik lewat WhatsApp dengan menyertakan kode model atau nomor seri. Pengajuan tidak otomatis berarti klaim disetujui; status garansi diperiksa pada data resmi.`,
   },
 ];
 

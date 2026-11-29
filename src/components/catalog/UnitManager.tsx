@@ -7,11 +7,12 @@ import { HoldDelete } from "@/components/dashboard/HoldDelete";
 import type { ProductUnit } from "@/types";
 import { formatDate } from "@/lib/format";
 import { QC_LABEL, nextSerial, todayWib, warrantyState, warrantyUntil } from "@/lib/units";
+import { WARRANTY_MONTHS } from "@/lib/warranty";
 import { Drawer } from "./Drawer";
 import { iconBtn } from "./ProductCard";
 
 const FORM_ID = "unit-form";
-const DEFAULT_WARRANTY_MONTHS = 12;
+const DEFAULT_WARRANTY_MONTHS = WARRANTY_MONTHS;
 
 const input =
   "h-10 w-full rounded-sm border border-kat-line bg-kat-card px-3 text-sm text-kat-text placeholder:text-kat-muted/70 transition-colors duration-150 focus:outline-none disabled:bg-kat-raised disabled:text-kat-muted";
@@ -61,7 +62,7 @@ function UnitForm({
   async function submit() {
     const months = Number(warrantyMonths);
     if (warrantyMonths.trim() === "" || !Number.isInteger(months)) {
-      onError("Garansi diisi angka bulan, mis. 12. Isi 0 bila tanpa garansi.");
+      onError(`Garansi diisi angka bulan, mis. ${WARRANTY_MONTHS}. Isi 0 bila tanpa garansi.`);
       return;
     }
     const body = {

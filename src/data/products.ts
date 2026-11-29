@@ -44,7 +44,7 @@ const rows: SeedRow[] = [
     ],
     tkdn: null,
     sni: false,
-    gallery: 4,
+    gallery: 1,
     note: null,
   },
   {
@@ -60,7 +60,7 @@ const rows: SeedRow[] = [
     ],
     tkdn: null,
     sni: false,
-    gallery: 3,
+    gallery: 2,
     note: null,
   },
   {
@@ -76,7 +76,7 @@ const rows: SeedRow[] = [
     ],
     tkdn: null,
     sni: false,
-    gallery: 4,
+    gallery: 2,
     note: null,
   },
   {
@@ -95,7 +95,7 @@ const rows: SeedRow[] = [
     ],
     tkdn: null,
     sni: true,
-    gallery: 3,
+    gallery: 1,
     note: null,
   },
   {
@@ -114,7 +114,7 @@ const rows: SeedRow[] = [
     ],
     tkdn: null,
     sni: false,
-    gallery: 3,
+    gallery: 2,
     note: null,
   },
   {
@@ -152,7 +152,7 @@ const rows: SeedRow[] = [
     ],
     tkdn: "42,45%",
     sni: false,
-    gallery: 2,
+    gallery: 1,
     note: null,
   },
   {
@@ -171,7 +171,7 @@ const rows: SeedRow[] = [
     ],
     tkdn: null,
     sni: true,
-    gallery: 3,
+    gallery: 2,
     note: null,
   },
   {
@@ -190,7 +190,7 @@ const rows: SeedRow[] = [
     ],
     tkdn: "42,37%",
     sni: true,
-    gallery: 3,
+    gallery: 2,
     note: null,
   },
   {
@@ -228,7 +228,7 @@ const rows: SeedRow[] = [
     ],
     tkdn: "46,50%",
     sni: false,
-    gallery: 3,
+    gallery: 2,
     note: null,
   },
   {
@@ -247,7 +247,7 @@ const rows: SeedRow[] = [
     ],
     tkdn: null,
     sni: true,
-    gallery: 4,
+    gallery: 2,
     note: null,
   },
   {
@@ -318,8 +318,9 @@ function toSpecs(tuples: SpecTuple[]): ProductSpec[] {
 
 export const PRODUCTS: Product[] = rows.map((r) => {
   const slug = r.code.toLowerCase();
-  const gallery = [`/products/${slug}.jpg`];
-  for (let i = 2; i <= r.gallery; i++) gallery.push(`/products/${slug}-${i}.jpg`);
+  // Foto HD (WebP) dari public/products/new_product: <kode>.webp = foto utama, <kode>-2.webp = foto kedua.
+  const gallery = [`/products/${slug}.webp`];
+  for (let i = 2; i <= r.gallery; i++) gallery.push(`/products/${slug}-${i}.webp`);
   return {
     code: r.code,
     name: r.name,

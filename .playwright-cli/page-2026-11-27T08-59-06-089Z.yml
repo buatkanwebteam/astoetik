@@ -1,0 +1,611 @@
+- generic [active] [ref=e1]:
+  - main [ref=e2]:
+    - generic [ref=e3]:
+      - generic [ref=e4]:
+        - generic [ref=e5]:
+          - link "Astoetik, beranda" [ref=e6] [cursor=pointer]:
+            - /url: /
+            - img "Astoetik" [ref=e7]
+          - navigation "Menu utama" [ref=e9]:
+            - link "Tentang" [ref=e10] [cursor=pointer]:
+              - /url: "#tentang"
+            - link "Produk" [ref=e11] [cursor=pointer]:
+              - /url: "#produk"
+            - link "Smart Guide" [ref=e12] [cursor=pointer]:
+              - /url: "#panduan"
+            - link "ASKA-AI" [ref=e13] [cursor=pointer]:
+              - /url: "#panduan"
+            - link "Event & Partner" [ref=e14] [cursor=pointer]:
+              - /url: "#event"
+          - button "Lihat produk" [ref=e17] [cursor=pointer]
+        - generic [ref=e19]:
+          - heading "Toko Batik Astoetik" [level=1] [ref=e20]:
+            - generic [aria-hidden] [ref=e21]: Toko
+            - generic [aria-hidden] [ref=e22]: Batik
+            - generic [aria-hidden] [ref=e23]: Astoetik
+          - paragraph [ref=e24]: Teknologi batik, pengetahuan produk, pendampingan AI, dan kemudahan digital commerce dalam satu ekosistem.
+          - generic [ref=e25]:
+            - button "Mulai sekarang" [ref=e26] [cursor=pointer]
+            - button "Jelajahi produk" [ref=e27] [cursor=pointer]
+      - tablist "Pilih video latar" [ref=e28]:
+        - 'tab "Video 1: Toko Batik" [selected] [ref=e29]'
+        - 'tab "Video 2: Kompor Batik Listrik" [ref=e31]'
+        - 'tab "Video 3: Profil Singkat" [ref=e33]'
+    - generic [ref=e37]:
+      - generic [ref=e40]:
+        - generic [ref=e41]:
+          - paragraph [ref=e42]: Tentang ASTOETIK
+          - heading "Dibangun untuk masa depan batik Indonesia" [level=2] [ref=e43]:
+            - generic [aria-hidden] [ref=e44]: Dibangun
+            - generic [aria-hidden] [ref=e45]: untuk
+            - generic [aria-hidden] [ref=e46]: masa
+            - generic [aria-hidden] [ref=e47]: depan
+            - generic [aria-hidden] [ref=e48]: batik
+            - generic [aria-hidden] [ref=e49]: Indonesia
+          - paragraph [ref=e50]:
+            - strong [ref=e51]: Teknologi bertemu warisan budaya.
+            - text: ASTOETIK berfokus pada inovasi peralatan batik listrik, peralatan pendukung, dan ekosistem membatik, dari produk fisik menuju panduan, bantuan, dan layanan digital.
+          - button "Jelajahi produk" [ref=e53] [cursor=pointer]
+          - button "Tim Kami" [ref=e55]
+        - generic [ref=e56]:
+          - generic [ref=e58]:
+            - generic [ref=e59]:
+              - heading "Satu scan, identitas produk dan dukungan" [level=3] [ref=e60]
+              - list [ref=e61]:
+                - listitem [ref=e62]: Produk dikenali dari kode model atau serial unit.
+                - listitem [ref=e65]: Panduan dan troubleshooting sesuai model.
+            - button "Lihat Product Passport" [ref=e69] [cursor=pointer]
+          - generic [ref=e70]:
+            - generic [ref=e75]:
+              - paragraph [ref=e76]: Ada chatbot ASKA
+              - paragraph [ref=e78]: Tanya cara pakai, perawatan, dan kendala produk langsung di halaman tiap produk.
+            - button "Coba sekarang" [ref=e80] [cursor=pointer]
+      - generic [ref=e81]:
+        - generic [ref=e83]:
+          - paragraph [ref=e84]: Jejak perjalanan
+          - heading "10 Tahun Perjalanan Astoetik" [level=2] [ref=e85]: 10 TahunPerjalananAstoetik
+        - generic [ref=e86]:
+          - list [ref=e87]:
+            - listitem [ref=e88]:
+              - paragraph [ref=e89]: Pendirian CV. Astoetik
+          - paragraph [ref=e91]: "2019"
+        - generic [ref=e92]:
+          - list [ref=e93]:
+            - listitem [ref=e94]:
+              - paragraph [ref=e95]: Riset Alat Pen Plotter Batik kerjasama UNY
+            - listitem [ref=e96]:
+              - paragraph [ref=e97]: 2021–2023
+              - paragraph [ref=e98]: Riset Alat Pengolah Limbah Batik Portabel kerjasama BBKB
+            - listitem [ref=e99]:
+              - paragraph [ref=e100]: Perpanjangan SNI dan ISO 9001:2015
+            - listitem [ref=e101]:
+              - paragraph [ref=e102]: Astoetik homestay sebagai pelengkap sanggar batik
+          - paragraph [ref=e104]: "2021"
+        - generic [ref=e105]:
+          - list [ref=e106]:
+            - listitem [ref=e107]:
+              - paragraph [ref=e108]: 2022–2023
+              - paragraph [ref=e109]: Sertifikasi TKDN untuk 16 produk
+            - listitem [ref=e110]:
+              - paragraph [ref=e111]: Produk Astoetik dapat diakses di e-katalog
+          - paragraph [ref=e113]: "2022"
+        - generic [ref=e114]:
+          - list [ref=e115]:
+            - listitem [ref=e116]:
+              - paragraph [ref=e117]: Astoetik sudah bisa pelatihan berbasis kompetensi BNSP
+            - listitem [ref=e118]:
+              - paragraph [ref=e119]: Apresiasi Entredev Kemenkop UKM
+            - listitem [ref=e120]:
+              - paragraph [ref=e121]: SNI Award Kategori Perunggu
+          - paragraph [ref=e123]: "2023"
+        - paragraph [ref=e125]: Perjalanan masih berlanjut.
+    - generic [ref=e127]:
+      - heading "Mulai dari kebutuhan Anda" [level=2] [ref=e128]:
+        - generic [aria-hidden] [ref=e129]: Mulai
+        - generic [aria-hidden] [ref=e130]: dari
+        - generic [aria-hidden] [ref=e131]: kebutuhan
+        - generic [aria-hidden] [ref=e132]: Anda
+      - generic [ref=e134]:
+        - generic [ref=e136]:
+          - heading "Apa yang Anda cari?" [level=3] [ref=e137]
+          - list [ref=e138]:
+            - listitem [ref=e139]:
+              - link "Saya mencari alat batik Temukan produk" [ref=e140] [cursor=pointer]:
+                - /url: "#produk"
+                - generic [ref=e144]:
+                  - generic [ref=e145]: Saya mencari alat batik
+                  - generic [ref=e146]: Temukan produk
+            - listitem [ref=e149]:
+              - link "Saya ingin belajar membatik Lihat event & partner" [ref=e150] [cursor=pointer]:
+                - /url: "#event"
+                - generic [ref=e154]:
+                  - generic [ref=e155]: Saya ingin belajar membatik
+                  - generic [ref=e156]: Lihat event & partner
+            - listitem [ref=e159]:
+              - link "Produk saya bermasalah Tanya ASKA" [ref=e160] [cursor=pointer]:
+                - /url: "#aska"
+                - generic [ref=e164]:
+                  - generic [ref=e165]: Produk saya bermasalah
+                  - generic [ref=e166]: Tanya ASKA
+            - listitem [ref=e169]:
+              - link "Saya ingin mengenal produk Buka panduan" [ref=e170] [cursor=pointer]:
+                - /url: "#panduan"
+                - generic [ref=e174]:
+                  - generic [ref=e175]: Saya ingin mengenal produk
+                  - generic [ref=e176]: Buka panduan
+          - generic [ref=e181]:
+            - link [ref=e182] [cursor=pointer]:
+              - /url: "#produk"
+              - text: Kompor listrik
+            - link [ref=e183] [cursor=pointer]:
+              - /url: "#produk"
+              - text: Canting listrik
+            - link [ref=e184] [cursor=pointer]:
+              - /url: "#produk"
+              - text: Kompor cap
+            - link [ref=e185] [cursor=pointer]:
+              - /url: "#produk"
+              - text: Pewarna alami
+            - link [ref=e186] [cursor=pointer]:
+              - /url: "#produk"
+              - text: Kain mori
+            - link [ref=e187] [cursor=pointer]:
+              - /url: "#produk"
+              - text: Kompor listrik
+            - link [ref=e188] [cursor=pointer]:
+              - /url: "#produk"
+              - text: Canting listrik
+            - link [ref=e189] [cursor=pointer]:
+              - /url: "#produk"
+              - text: Kompor cap
+            - link [ref=e190] [cursor=pointer]:
+              - /url: "#produk"
+              - text: Pewarna alami
+            - link [ref=e191] [cursor=pointer]:
+              - /url: "#produk"
+              - text: Kain mori
+        - generic [ref=e193]:
+          - heading "Produk Kami" [level=3] [ref=e194]
+          - paragraph [ref=e195]: Kompor dan canting batik listrik buatan Astoetik, lengkap dengan spesifikasi dan harga. Mulai dari Rp 150.000.
+          - generic [ref=e196]:
+            - img "Kompor Batik Listrik Low Cost v1" [ref=e198]
+            - img "Kompor Batik Listrik Low Cost SNI" [ref=e200]
+            - img "Kompor Cap Besi" [ref=e202]
+            - img "Kompor Batik Listrik SNI Tanah Liat" [ref=e204]
+          - generic [ref=e205]:
+            - paragraph [ref=e206]: Pilihan produk
+            - paragraph [ref=e207]: 0model
+            - generic [ref=e211]:
+              - generic [ref=e212]: Kompor 12 model
+              - generic [ref=e214]: Canting 3 model
+        - generic [ref=e217]:
+          - heading "Bantuan setelah membeli" [level=3] [ref=e218]
+          - paragraph [ref=e219]: Ada kendala dengan produk Anda? Tanya ASKA. Kalau belum terjawab, tim Astoetik siap membantu langsung.
+    - generic [ref=e221]:
+      - heading "Produk dan teknologi untuk membatik" [level=2] [ref=e222]:
+        - generic [aria-hidden] [ref=e223]: Produk
+        - generic [aria-hidden] [ref=e224]: dan
+        - generic [aria-hidden] [ref=e225]: teknologi
+        - generic [aria-hidden] [ref=e226]: untuk
+        - generic [aria-hidden] [ref=e227]: membatik
+      - generic [ref=e228]:
+        - tablist "Kategori produk" [ref=e229]:
+          - tab "Semua Produk15" [selected] [ref=e230]
+          - tab "Kompor11" [ref=e231]
+          - tab "Kompor Cap1" [ref=e232]
+          - tab "Canting3" [ref=e233]
+          - link "Pelatihan Batik (Buka di astoetik.co.id)" [ref=e234] [cursor=pointer]:
+            - /url: https://astoetik.co.id/
+            - generic [ref=e235]: Pelatihan Batik
+            - generic [aria-hidden] [ref=e236]: ↗
+          - link "Paket Membatik (Buka di astoetik.co.id)" [ref=e237] [cursor=pointer]:
+            - /url: https://astoetik.co.id/
+            - generic [ref=e238]: Paket Membatik
+            - generic [aria-hidden] [ref=e239]: ↗
+          - link "Mesin Batik CNC (Buka di astoetik.co.id)" [ref=e240] [cursor=pointer]:
+            - /url: https://astoetik.co.id/
+            - generic [ref=e241]: Mesin Batik CNC
+            - generic [aria-hidden] [ref=e242]: ↗
+          - link "Wajan & Loyang (Buka di astoetik.co.id)" [ref=e243] [cursor=pointer]:
+            - /url: https://astoetik.co.id/
+            - generic [ref=e244]: Wajan & Loyang
+            - generic [aria-hidden] [ref=e245]: ↗
+          - link "Pewarna Sintetis (Buka di astoetik.co.id)" [ref=e246] [cursor=pointer]:
+            - /url: https://astoetik.co.id/
+            - generic [ref=e247]: Pewarna Sintetis
+            - generic [aria-hidden] [ref=e248]: ↗
+          - link "Pewarna Alami (Buka di astoetik.co.id)" [ref=e249] [cursor=pointer]:
+            - /url: https://astoetik.co.id/
+            - generic [ref=e250]: Pewarna Alami
+            - generic [aria-hidden] [ref=e251]: ↗
+          - link "Kain (Buka di astoetik.co.id)" [ref=e252] [cursor=pointer]:
+            - /url: https://astoetik.co.id/
+            - generic [ref=e253]: Kain
+            - generic [aria-hidden] [ref=e254]: ↗
+          - link "Alat Bantu (Buka di astoetik.co.id)" [ref=e255] [cursor=pointer]:
+            - /url: https://astoetik.co.id/
+            - generic [ref=e256]: Alat Bantu
+            - generic [aria-hidden] [ref=e257]: ↗
+          - link "Perlengkapan Produksi (Buka di astoetik.co.id)" [ref=e258] [cursor=pointer]:
+            - /url: https://astoetik.co.id/
+            - generic [ref=e259]: Perlengkapan Produksi
+            - generic [aria-hidden] [ref=e260]: ↗
+          - link "Alat Pengolah Limbah (Buka di astoetik.co.id)" [ref=e261] [cursor=pointer]:
+            - /url: https://astoetik.co.id/
+            - generic [ref=e262]: Alat Pengolah Limbah
+            - generic [aria-hidden] [ref=e263]: ↗
+          - link "Malam (Buka di astoetik.co.id)" [ref=e264] [cursor=pointer]:
+            - /url: https://astoetik.co.id/
+            - generic [ref=e265]: Malam
+            - generic [aria-hidden] [ref=e266]: ↗
+          - link "Paket Mencanting (Buka di astoetik.co.id)" [ref=e267] [cursor=pointer]:
+            - /url: https://astoetik.co.id/
+            - generic [ref=e268]: Paket Mencanting
+            - generic [aria-hidden] [ref=e269]: ↗
+          - link "Servis Produk (Buka di astoetik.co.id)" [ref=e270] [cursor=pointer]:
+            - /url: https://astoetik.co.id/
+            - generic [ref=e271]: Servis Produk
+            - generic [aria-hidden] [ref=e272]: ↗
+          - link "Sertifikasi Uji Kompetensi BNSP (Buka di astoetik.co.id)" [ref=e273] [cursor=pointer]:
+            - /url: https://astoetik.co.id/
+            - generic [ref=e274]: Sertifikasi Uji Kompetensi BNSP
+            - generic [aria-hidden] [ref=e275]: ↗
+        - generic [ref=e276]:
+          - button "Geser ke kiri" [ref=e277]
+          - list [ref=e280]:
+            - listitem [ref=e281]:
+              - article [ref=e282]:
+                - link "Kompor Batik Listrik Low Cost v1" [ref=e283] [cursor=pointer]:
+                  - /url: /p/A-AS001
+                  - img "Kompor Batik Listrik Low Cost v1" [ref=e284]
+                - generic [ref=e285]:
+                  - heading "Kompor Batik Listrik Low Cost v1" [level=3] [ref=e286]
+                  - paragraph [ref=e287]: Kompor •A-AS001
+                  - generic [ref=e288]:
+                    - paragraph [ref=e289]: Rp 220.000
+                    - generic [ref=e290]:
+                      - link "Chat WhatsApp tentang Kompor Batik Listrik Low Cost v1" [ref=e291] [cursor=pointer]:
+                        - /url: https://wa.me/6281325131111?text=Halo%20Astoetik%2C%20saya%20ingin%20bertanya%20tentang%20Kompor%20Batik%20Listrik%20Low%20Cost%20v1%20(A-AS001).
+                      - link "Lihat" [ref=e294] [cursor=pointer]:
+                        - /url: /p/A-AS001
+            - listitem [ref=e295]:
+              - article [ref=e296]:
+                - link "Kompor Batik Listrik v1" [ref=e297] [cursor=pointer]:
+                  - /url: /p/A-AS002
+                  - img "Kompor Batik Listrik v1" [ref=e298]
+                - generic [ref=e299]:
+                  - heading "Kompor Batik Listrik v1" [level=3] [ref=e300]
+                  - paragraph [ref=e301]: Kompor •A-AS002
+                  - generic [ref=e302]:
+                    - paragraph [ref=e303]: Rp 240.000
+                    - generic [ref=e304]:
+                      - link "Chat WhatsApp tentang Kompor Batik Listrik v1" [ref=e305] [cursor=pointer]:
+                        - /url: https://wa.me/6281325131111?text=Halo%20Astoetik%2C%20saya%20ingin%20bertanya%20tentang%20Kompor%20Batik%20Listrik%20v1%20(A-AS002).
+                      - link "Lihat" [ref=e308] [cursor=pointer]:
+                        - /url: /p/A-AS002
+            - listitem [ref=e309]:
+              - article [ref=e310]:
+                - link "Kompor Batik Tulis Listrik" [ref=e311] [cursor=pointer]:
+                  - /url: /p/A-AS003
+                  - img "Kompor Batik Tulis Listrik" [ref=e312]
+                - generic [ref=e313]:
+                  - heading "Kompor Batik Tulis Listrik" [level=3] [ref=e314]
+                  - paragraph [ref=e315]: Kompor •A-AS003
+                  - generic [ref=e316]:
+                    - paragraph [ref=e317]: Rp 225.000
+                    - generic [ref=e318]:
+                      - link "Chat WhatsApp tentang Kompor Batik Tulis Listrik" [ref=e319] [cursor=pointer]:
+                        - /url: https://wa.me/6281325131111?text=Halo%20Astoetik%2C%20saya%20ingin%20bertanya%20tentang%20Kompor%20Batik%20Tulis%20Listrik%20(A-AS003).
+                      - link "Lihat" [ref=e322] [cursor=pointer]:
+                        - /url: /p/A-AS003
+            - listitem [ref=e323]:
+              - article [ref=e324]:
+                - link "Kompor Batik Listrik Low Cost SNI" [ref=e325] [cursor=pointer]:
+                  - /url: /p/A-AS003N
+                  - img "Kompor Batik Listrik Low Cost SNI" [ref=e326]
+                - generic [ref=e327]:
+                  - heading "Kompor Batik Listrik Low Cost SNI" [level=3] [ref=e328]
+                  - paragraph [ref=e329]: Kompor •A-AS003N
+                  - generic [ref=e330]:
+                    - paragraph [ref=e331]: Rp 270.000
+                    - generic [ref=e332]:
+                      - link "Chat WhatsApp tentang Kompor Batik Listrik Low Cost SNI" [ref=e333] [cursor=pointer]:
+                        - /url: https://wa.me/6281325131111?text=Halo%20Astoetik%2C%20saya%20ingin%20bertanya%20tentang%20Kompor%20Batik%20Listrik%20Low%20Cost%20SNI%20(A-AS003N).
+                      - link "Lihat" [ref=e336] [cursor=pointer]:
+                        - /url: /p/A-AS003N
+            - listitem [ref=e337]:
+              - article [ref=e338]:
+                - link "Kompor Batik Listrik Otomatis" [ref=e339] [cursor=pointer]:
+                  - /url: /p/A-AU002
+                  - img "Kompor Batik Listrik Otomatis" [ref=e340]
+                - generic [ref=e341]:
+                  - heading "Kompor Batik Listrik Otomatis" [level=3] [ref=e342]
+                  - paragraph [ref=e343]: Kompor •A-AU002
+                  - generic [ref=e344]:
+                    - paragraph [ref=e345]: Rp 310.000
+                    - generic [ref=e346]:
+                      - link "Chat WhatsApp tentang Kompor Batik Listrik Otomatis" [ref=e347] [cursor=pointer]:
+                        - /url: https://wa.me/6281325131111?text=Halo%20Astoetik%2C%20saya%20ingin%20bertanya%20tentang%20Kompor%20Batik%20Listrik%20Otomatis%20(A-AU002).
+                      - link "Lihat" [ref=e350] [cursor=pointer]:
+                        - /url: /p/A-AU002
+            - listitem [ref=e351]:
+              - article [ref=e352]:
+                - link "Kompor Batik Listrik Standar v1" [ref=e353] [cursor=pointer]:
+                  - /url: /p/A-SD001
+                  - img "Kompor Batik Listrik Standar v1" [ref=e354]
+                - generic [ref=e355]:
+                  - heading "Kompor Batik Listrik Standar v1" [level=3] [ref=e356]
+                  - paragraph [ref=e357]: Kompor •A-SD001
+                  - generic [ref=e358]:
+                    - paragraph [ref=e359]: Rp 290.000
+                    - generic [ref=e360]:
+                      - link "Chat WhatsApp tentang Kompor Batik Listrik Standar v1" [ref=e361] [cursor=pointer]:
+                        - /url: https://wa.me/6281325131111?text=Halo%20Astoetik%2C%20saya%20ingin%20bertanya%20tentang%20Kompor%20Batik%20Listrik%20Standar%20v1%20(A-SD001).
+                      - link "Lihat" [ref=e364] [cursor=pointer]:
+                        - /url: /p/A-SD001
+            - listitem [ref=e365]:
+              - article [ref=e366]:
+                - link "Kompor Batik Tulis Listrik" [ref=e367] [cursor=pointer]:
+                  - /url: /p/A-SD002
+                  - img "Kompor Batik Tulis Listrik" [ref=e368]
+                - generic [ref=e369]:
+                  - heading "Kompor Batik Tulis Listrik" [level=3] [ref=e370]
+                  - paragraph [ref=e371]: Kompor •A-SD002
+                  - generic [ref=e372]:
+                    - paragraph [ref=e373]: Rp 300.000
+                    - generic [ref=e374]:
+                      - link "Chat WhatsApp tentang Kompor Batik Tulis Listrik" [ref=e375] [cursor=pointer]:
+                        - /url: https://wa.me/6281325131111?text=Halo%20Astoetik%2C%20saya%20ingin%20bertanya%20tentang%20Kompor%20Batik%20Tulis%20Listrik%20(A-SD002).
+                      - link "Lihat" [ref=e378] [cursor=pointer]:
+                        - /url: /p/A-SD002
+            - listitem [ref=e379]:
+              - article [ref=e380]:
+                - link "Kompor Batik Listrik SNI" [ref=e381] [cursor=pointer]:
+                  - /url: /p/A-SD002N
+                  - img "Kompor Batik Listrik SNI" [ref=e382]
+                - generic [ref=e383]:
+                  - heading "Kompor Batik Listrik SNI" [level=3] [ref=e384]
+                  - paragraph [ref=e385]: Kompor •A-SD002N
+                  - generic [ref=e386]:
+                    - paragraph [ref=e387]: Rp 300.000
+                    - generic [ref=e388]:
+                      - link "Chat WhatsApp tentang Kompor Batik Listrik SNI" [ref=e389] [cursor=pointer]:
+                        - /url: https://wa.me/6281325131111?text=Halo%20Astoetik%2C%20saya%20ingin%20bertanya%20tentang%20Kompor%20Batik%20Listrik%20SNI%20(A-SD002N).
+                      - link "Lihat" [ref=e392] [cursor=pointer]:
+                        - /url: /p/A-SD002N
+            - listitem [ref=e393]:
+              - article [ref=e394]:
+                - link "Kompor Batik Listrik SNI New" [ref=e395] [cursor=pointer]:
+                  - /url: /p/A-SD003N
+                  - img "Kompor Batik Listrik SNI New" [ref=e396]
+                - generic [ref=e397]:
+                  - heading "Kompor Batik Listrik SNI New" [level=3] [ref=e398]
+                  - paragraph [ref=e399]: Kompor •A-SD003N
+                  - generic [ref=e400]:
+                    - paragraph [ref=e401]: Rp 375.000
+                    - generic [ref=e402]:
+                      - link "Chat WhatsApp tentang Kompor Batik Listrik SNI New" [ref=e403] [cursor=pointer]:
+                        - /url: https://wa.me/6281325131111?text=Halo%20Astoetik%2C%20saya%20ingin%20bertanya%20tentang%20Kompor%20Batik%20Listrik%20SNI%20New%20(A-SD003N).
+                      - link "Lihat" [ref=e406] [cursor=pointer]:
+                        - /url: /p/A-SD003N
+            - listitem [ref=e407]:
+              - article [ref=e408]:
+                - link "Kompor Cap Besi" [ref=e409] [cursor=pointer]:
+                  - /url: /p/B-KC001
+                  - img "Kompor Cap Besi" [ref=e410]
+                - generic [ref=e411]:
+                  - heading "Kompor Cap Besi" [level=3] [ref=e412]
+                  - paragraph [ref=e413]: Kompor Cap •B-KC001
+                  - generic [ref=e414]:
+                    - paragraph [ref=e415]: Rp 950.000
+                    - generic [ref=e416]:
+                      - link "Chat WhatsApp tentang Kompor Cap Besi" [ref=e417] [cursor=pointer]:
+                        - /url: https://wa.me/6281325131111?text=Halo%20Astoetik%2C%20saya%20ingin%20bertanya%20tentang%20Kompor%20Cap%20Besi%20(B-KC001).
+                      - link "Lihat" [ref=e420] [cursor=pointer]:
+                        - /url: /p/B-KC001
+            - listitem [ref=e421]:
+              - article [ref=e422]:
+                - link "Canting Listrik (V1)" [ref=e423] [cursor=pointer]:
+                  - /url: /p/K-CL001
+                  - img "Canting Listrik (V1)" [ref=e424]
+                - generic [ref=e425]:
+                  - heading "Canting Listrik (V1)" [level=3] [ref=e426]
+                  - paragraph [ref=e427]: Canting •K-CL001
+                  - generic [ref=e428]:
+                    - paragraph [ref=e429]: Rp 150.000
+                    - generic [ref=e430]:
+                      - link "Chat WhatsApp tentang Canting Listrik (V1)" [ref=e431] [cursor=pointer]:
+                        - /url: https://wa.me/6281325131111?text=Halo%20Astoetik%2C%20saya%20ingin%20bertanya%20tentang%20Canting%20Listrik%20(V1)%20(K-CL001).
+                      - link "Lihat" [ref=e434] [cursor=pointer]:
+                        - /url: /p/K-CL001
+            - listitem [ref=e435]:
+              - article [ref=e436]:
+                - link "Canting Listrik 3in1" [ref=e437] [cursor=pointer]:
+                  - /url: /p/K-CL002
+                  - img "Canting Listrik 3in1" [ref=e438]
+                - generic [ref=e439]:
+                  - heading "Canting Listrik 3in1" [level=3] [ref=e440]
+                  - paragraph [ref=e441]: Canting •K-CL002
+                  - generic [ref=e442]:
+                    - paragraph [ref=e443]: Rp 250.000
+                    - generic [ref=e444]:
+                      - link "Chat WhatsApp tentang Canting Listrik 3in1" [ref=e445] [cursor=pointer]:
+                        - /url: https://wa.me/6281325131111?text=Halo%20Astoetik%2C%20saya%20ingin%20bertanya%20tentang%20Canting%20Listrik%203in1%20(K-CL002).
+                      - link "Lihat" [ref=e448] [cursor=pointer]:
+                        - /url: /p/K-CL002
+            - listitem [ref=e449]:
+              - article [ref=e450]:
+                - link "Canting Listrik Ekonomis (Portabel)" [ref=e451] [cursor=pointer]:
+                  - /url: /p/K-CL003
+                  - img "Canting Listrik Ekonomis (Portabel)" [ref=e452]
+                - generic [ref=e453]:
+                  - heading "Canting Listrik Ekonomis (Portabel)" [level=3] [ref=e454]
+                  - paragraph [ref=e455]: Canting •K-CL003
+                  - generic [ref=e456]:
+                    - paragraph [ref=e457]: Rp 700.000
+                    - generic [ref=e458]:
+                      - link "Chat WhatsApp tentang Canting Listrik Ekonomis (Portabel)" [ref=e459] [cursor=pointer]:
+                        - /url: https://wa.me/6281325131111?text=Halo%20Astoetik%2C%20saya%20ingin%20bertanya%20tentang%20Canting%20Listrik%20Ekonomis%20(Portabel)%20(K-CL003).
+                      - link "Lihat" [ref=e462] [cursor=pointer]:
+                        - /url: /p/K-CL003
+            - listitem [ref=e463]:
+              - article [ref=e464]:
+                - link "Kompor Batik Listrik Tanah Liat" [ref=e465] [cursor=pointer]:
+                  - /url: /p/T-SD001
+                  - img "Kompor Batik Listrik Tanah Liat" [ref=e466]
+                - generic [ref=e467]:
+                  - heading "Kompor Batik Listrik Tanah Liat" [level=3] [ref=e468]
+                  - paragraph [ref=e469]: Kompor •T-SD001
+                  - generic [ref=e470]:
+                    - paragraph [ref=e471]: Rp 310.000
+                    - generic [ref=e472]:
+                      - link "Chat WhatsApp tentang Kompor Batik Listrik Tanah Liat" [ref=e473] [cursor=pointer]:
+                        - /url: https://wa.me/6281325131111?text=Halo%20Astoetik%2C%20saya%20ingin%20bertanya%20tentang%20Kompor%20Batik%20Listrik%20Tanah%20Liat%20(T-SD001).
+                      - link "Lihat" [ref=e476] [cursor=pointer]:
+                        - /url: /p/T-SD001
+            - listitem [ref=e477]:
+              - article [ref=e478]:
+                - link "Kompor Batik Listrik SNI Tanah Liat" [ref=e479] [cursor=pointer]:
+                  - /url: /p/T-SD003N
+                  - img "Kompor Batik Listrik SNI Tanah Liat" [ref=e480]
+                - generic [ref=e481]:
+                  - heading "Kompor Batik Listrik SNI Tanah Liat" [level=3] [ref=e482]
+                  - paragraph [ref=e483]: Kompor •T-SD003N
+                  - generic [ref=e484]:
+                    - paragraph [ref=e485]: Rp 325.000
+                    - generic [ref=e486]:
+                      - link "Chat WhatsApp tentang Kompor Batik Listrik SNI Tanah Liat" [ref=e487] [cursor=pointer]:
+                        - /url: https://wa.me/6281325131111?text=Halo%20Astoetik%2C%20saya%20ingin%20bertanya%20tentang%20Kompor%20Batik%20Listrik%20SNI%20Tanah%20Liat%20(T-SD003N).
+                      - link "Lihat" [ref=e490] [cursor=pointer]:
+                        - /url: /p/T-SD003N
+          - button "Geser ke kanan" [ref=e491]
+        - generic [ref=e494]:
+          - paragraph [ref=e495]: Butuh Pelayanan Jasa?
+          - link "Konsultasi via WhatsApp" [ref=e496] [cursor=pointer]:
+            - /url: https://wa.me/6281325131111?text=Produk%20dan%20teknologi%20untuk%20membatik%0AHalo%20ASTOETIK%2C%20saya%20ingin%20berkonsultasi%20tentang%20pelayanan%20jasa%20ASTOETIK.%20Mohon%20informasi%20layanan%20yang%20tersedia%2C%20biaya%2C%20dan%20prosedurnya
+    - generic [ref=e502]:
+      - generic [ref=e503]:
+        - heading "Terhubung sebelum dan sesudah pembelian." [level=2] [ref=e504]:
+          - generic [aria-hidden] [ref=e505]: Terhubung
+          - generic [aria-hidden] [ref=e506]: sebelum
+          - generic [aria-hidden] [ref=e507]: dan
+          - generic [aria-hidden] [ref=e508]: sesudah
+          - generic [aria-hidden] [ref=e509]: pembelian.
+        - radiogroup "Pilih cara terhubung" [ref=e510]:
+          - radio [ref=e511]:
+            - paragraph [ref=e515]: Cek QR produk Anda
+            - paragraph [ref=e516]: Sudah punya produk Astoetik? Pindai QR-nya untuk panduan dan bantuan.
+          - radio [checked] [ref=e517]:
+            - paragraph [ref=e521]: Tanya ASKA
+            - paragraph [ref=e522]: Belum punya QR? Langsung tanya asisten AI soal produk.
+      - generic [ref=e524]:
+        - generic [ref=e529]:
+          - text: Tanya tentang
+          - combobox "Pilih produk" [ref=e532] [cursor=pointer]:
+            - generic [ref=e533]: Kompor Batik Listrik Low Cost v1 - A-AS001
+        - paragraph [ref=e538]: Hai, saya ASKA. Tanya apa saja soal produk ini ya.
+        - generic [ref=e539]:
+          - button "Apa yang bisa kamu bantu?" [ref=e540]
+          - button "Bagaimana cara pakainya?" [ref=e541]
+          - button "Bagaimana cara merawatnya?" [ref=e542]
+        - generic [ref=e543]:
+          - generic [ref=e544]: Tulis pertanyaan untuk ASKA
+          - textbox "Tulis pertanyaan untuk ASKA" [ref=e545]:
+            - /placeholder: Tanya sesuatu
+          - button "Kirim pertanyaan" [disabled] [ref=e546]
+    - generic [ref=e550]:
+      - heading "Event & Partner" [level=2] [ref=e552]
+      - generic [ref=e553]:
+        - link "Batik Merdeka" [ref=e554] [cursor=pointer]:
+          - /url: https://docs.google.com/forms/d/e/1FAIpQLSfub6eq5xGAsSm0SLELT-Cem7vIzgmAFqogLeuq38ZacU-0Hw/viewform?usp=publish-editor
+          - paragraph [ref=e555]: Program tahunan
+          - heading "Batik Merdeka" [level=3] [ref=e556]
+          - paragraph [ref=e557]: Program tahunan Astoetik bersama komunitas.
+          - paragraph [ref=e559]: Daftar sekarang lewat formulir.
+        - button "Buka foto Event Recap" [ref=e562] [cursor=pointer]:
+          - paragraph [ref=e563]: Dokumentasi
+          - heading "Event Recap" [level=3] [ref=e564]
+          - paragraph [ref=e565]: Dokumentasi kegiatan, pameran, dan kolaborasi.
+          - paragraph [ref=e567]: Lihat foto kegiatan TIJOS 2026.
+        - button "Buka foto Blog & Majalah" [ref=e570] [cursor=pointer]:
+          - paragraph [ref=e571]: Majalah digital
+          - heading "Blog & Majalah" [level=3] [ref=e572]
+          - paragraph [ref=e573]: 17 edisi Majalah Astoetik, dari 2016 hingga 2024.
+          - paragraph [ref=e575]: Lihat sampul setiap edisi majalah.
+      - generic [ref=e578]:
+        - heading "Bicara dengan tim Astoetik" [level=2] [ref=e579]:
+          - generic [aria-hidden] [ref=e580]: Bicara
+          - generic [aria-hidden] [ref=e581]: dengan
+          - generic [aria-hidden] [ref=e582]: tim
+          - generic [aria-hidden] [ref=e583]: Astoetik
+        - paragraph [ref=e584]: Butuh sewa peralatan, jasa, atau bantuan memilih produk? Konsultasi langsung via WhatsApp.
+        - button "Hubungi via WhatsApp" [ref=e586] [cursor=pointer]
+    - generic [ref=e588]:
+      - generic [ref=e590]:
+        - heading "Pertanyaan yang sering diajukan" [level=2] [ref=e592]:
+          - generic [aria-hidden] [ref=e593]: Pertanyaan
+          - generic [aria-hidden] [ref=e594]: yang
+          - generic [aria-hidden] [ref=e595]: sering
+          - generic [aria-hidden] [ref=e596]: diajukan
+        - list [ref=e597]:
+          - listitem [ref=e598]:
+            - button "Apa itu Product Passport?" [expanded] [ref=e599]
+            - paragraph [ref=e603]: "Halaman identitas produk yang terbuka saat QR di produk dipindai: spesifikasi, panduan penggunaan, dan jalur bantuan sesuai model yang Anda pegang."
+          - listitem [ref=e604]:
+            - button "Apa yang bisa ditanyakan ke ASKA-AI?" [ref=e605]
+          - listitem [ref=e608]:
+            - button "Apakah ASKA bisa mendiagnosis kerusakan?" [ref=e609]
+          - listitem [ref=e612]:
+            - button "Bagaimana cara mengajukan klaim garansi?" [ref=e613]
+      - generic [ref=e616]:
+        - generic [ref=e617]:
+          - generic [ref=e618]:
+            - img "Logo Astoetik" [ref=e619]
+            - paragraph [ref=e620]: ASTOETIK
+          - paragraph [ref=e621]: Kantor CV. Astoetik
+          - paragraph [ref=e622]: Jalan Lestari RT. 02, Jeblog, Tirtonirmolo, Kasihan, Bantul, Daerah Istimewa Yogyakarta
+          - paragraph [ref=e623]: Waktu Operasional
+          - paragraph [ref=e624]: Senin - Sabtu, 08.00 WIB - 16.00 WIB
+        - generic [ref=e625]:
+          - paragraph [ref=e626]: Marketplace
+          - generic [ref=e627]:
+            - link "Shopee" [ref=e628] [cursor=pointer]:
+              - /url: https://shopee.co.id/astoetikbatik
+            - link "Toko Pedia" [ref=e629] [cursor=pointer]:
+              - /url: https://www.tokopedia.com/astoetikcoid?srsltid=AfmBOorZrGRTDha6ZKqWn1NeqOZS-PJUDWfjTGvrizyZSZo_vkq7ZpSL
+            - link "BukaLapak" [ref=e630] [cursor=pointer]:
+              - /url: https://www.bukalapak.com/u/batikastoetik?from=omnisearch&from_keyword_history=false&search_source=omnisearch_user&source=navbar
+            - link "Mbizmarket" [ref=e631] [cursor=pointer]:
+              - /url: https://www.mbizmarket.co.id/p/astoetikbatik
+            - link "BliBli.com" [ref=e632] [cursor=pointer]:
+              - /url: https://www.blibli.com/merchant/ikm-astoetik-store/IKA-60031?pickupPointCode=ALL_LOCATIONS
+            - link "SIPLah blibli.com" [ref=e633] [cursor=pointer]:
+              - /url: https://siplah.blibli.com/merchant-detail/SAST-0025?itemPerPage=40&page=0&merchantId=SAST-0025
+            - link "LKPP ecatalogue" [ref=e634] [cursor=pointer]:
+              - /url: https://e-katalog.lkpp.go.id/id/search-produk?authenticityToken=c07d364698dd96a0dc86eeb36d375ad0257e80e3&q=astoetik&pid=429291&mid=&sni=-99&gt=&lt=
+            - link "SIPLah toko ladang" [ref=e635] [cursor=pointer]:
+              - /url: https://siplah.tokoladang.co.id/m/astoetik-store.26442?page=1&etalase=&keyword=
+            - link "Kartara" [ref=e636] [cursor=pointer]:
+              - /url: https://karyanoesantara.id/toko/Astoetik
+        - generic [ref=e637]:
+          - paragraph [ref=e638]: Follow Us
+          - generic [ref=e639]:
+            - link "Facebook" [ref=e640] [cursor=pointer]:
+              - /url: https://web.facebook.com/astoetikbatik?_rdc=1&_rdr#
+            - link "Whatsapp" [ref=e641] [cursor=pointer]:
+              - /url: https://api.whatsapp.com/send?phone=6281325131111
+            - link "Instagram" [ref=e642] [cursor=pointer]:
+              - /url: https://www.instagram.com/astoetik/
+            - link "Youtube" [ref=e643] [cursor=pointer]:
+              - /url: https://www.youtube.com/watch?v=OSjm9W4uRXM
+      - paragraph [ref=e644]: © CV. Astoetik Indonesia
+  - generic [ref=e649] [cursor=pointer]:
+    - button "Open Next.js Dev Tools" [ref=e650]
+    - generic [ref=e654]:
+      - button "Open issues overlay" [ref=e655]:
+        - generic [ref=e656]:
+          - generic [aria-hidden] [ref=e657]: "0"
+          - generic [ref=e658]: "1"
+        - generic [ref=e659]: Insight
+      - button "Collapse issues badge" [ref=e660]
+  - alert [ref=e663]
