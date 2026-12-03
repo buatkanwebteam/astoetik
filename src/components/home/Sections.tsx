@@ -239,7 +239,7 @@ export function ProductShelf({ products }: { products: Product[] }) {
   return (
     <section
       id="produk"
-      className="flex h-[calc(100vh+33px)] min-h-[600px] w-full flex-col overflow-hidden bg-hm-sand/50 bg-[url(/home/batik-krem-blur.jpg)] bg-cover bg-center pb-[calc(33px+1rem)] pt-[clamp(4.5rem,9vh,5.5rem)]"
+      className="flex h-[calc(100vh+33px)] min-h-[600px] w-full flex-col overflow-hidden bg-hm-sand/50 bg-[url(/home/batik-krem-blur.jpg)] bg-cover bg-center pb-6 pt-[clamp(1.5rem,5vh,3.5rem)]"
     >
       <div className={`${wrapW} flex min-h-0 flex-1 flex-col`}>
         <WordReveal text="Produk dan teknologi untuk membatik" className={`${h2} mb-3 text-center !text-[clamp(1.5rem,4.5vh,3rem)] md:mb-5`} />
