@@ -68,7 +68,7 @@ const EXTERNAL_CATEGORIES = [
 ];
 
 const chip = (on: boolean) =>
-  `inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1 text-xs font-medium transition duration-200 ${
+  `inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-[.85em] py-[.38em] text-[1em] font-medium transition duration-200 ${
     on ? "border-hm-dark bg-hm-dark text-white" : "border-hm-dark/15 bg-white/70 text-hm-dark hover:border-hm-dark/40 hover:bg-white"
   }`;
 
@@ -84,8 +84,8 @@ function Card({ p }: { p: Product }) {
   const arrow =
     "absolute top-1/2 z-10 grid size-7 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-hm-dark shadow-sm ring-1 ring-black/5 transition hover:bg-hm-dark hover:text-white md:size-8 md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100 [@media(hover:none)]:opacity-100";
   return (
-    <article className="group relative flex h-full min-h-0 flex-col rounded-2xl bg-white/75 p-1.5 shadow-[0_6px_18px_-10px_rgba(62,36,20,.25)] ring-1 ring-white transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_28px_-14px_rgba(62,36,20,.35)] md:p-2">
-      <div className="relative min-h-0 flex-1 overflow-hidden rounded-xl bg-[#f1ebe2]">
+    <article className="group relative flex min-h-0 flex-col rounded-2xl bg-white/75 p-1.5 shadow-[0_6px_18px_-10px_rgba(62,36,20,.25)] ring-1 ring-white transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_28px_-14px_rgba(62,36,20,.35)] md:p-2">
+      <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden rounded-xl bg-[#f1ebe2]">
         <Link href={`/p/${p.code}`} aria-label={p.name} className="absolute inset-0 block">
           {/* Semua foto berjajar; geser dengan transform supaya transisinya halus. */}
           <div className="flex h-full transition-transform duration-500 ease-out" style={{ transform: `translateX(-${shot * 100}%)` }}>
@@ -96,7 +96,7 @@ function Card({ p }: { p: Product }) {
                   alt={i ? `${p.name} (foto ${i + 1})` : p.name}
                   fill
                   sizes={CARD_SIZES}
-                  className="object-cover transition duration-500 group-hover:scale-[1.05]"
+                  className="object-cover"
                 />
               </div>
             ))}
@@ -166,8 +166,8 @@ const cardVariants: Variants = {
 
 function Group({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="border-b border-hm-dark/10 py-3 first:pt-0 last:border-0">
-      <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-hm-dark">{title}</p>
+    <div className="border-b border-hm-dark/10 py-[.7em] first:pt-0 last:border-0">
+      <p className="mb-[.55em] text-[1.05em] font-semibold uppercase tracking-wider text-hm-dark">{title}</p>
       {children}
     </div>
   );
@@ -182,22 +182,45 @@ export function ProductCollection({ products }: { products: Product[] }) {
   const [dir, setDir] = useState(0);
   const reduce = useReducedMotion();
   const [drawer, setDrawer] = useState(false);
-  const [grid, setGrid] = useState({ cols: 3, rows: 2 });
+  const [grid, setGrid] = useState({ cols: 3, rows: 2, cardW: 0, asideW: 0, stackH: 0, top: 0 });
+  const box = useRef<HTMLDivElement>(null);
+  const head = useRef<HTMLDivElement>(null);
+  const side = useRef<HTMLElement>(null);
   const area = useRef<HTMLDivElement>(null);
 
   // Kolom/baris mengikuti ukuran area katalog, jadi isi selalu muat tanpa menambah tinggi section.
   useLayoutEffect(() => {
     const el = area.current;
-    if (!el) return;
+    const outer = box.current;
+    if (!el || !outer) return;
+    const GAP = 24; // jarak katalog-panel (lg:gap-6)
     const fit = () => {
-      const { width, height } = el.getBoundingClientRect();
-      const cols = width >= 1150 ? 4 : width >= 560 ? 3 : 2;
-      const rows = height >= 380 ? 2 : 1;
-      setGrid((g) => (g.cols === cols && g.rows === rows ? g : { cols, rows }));
+      const W = outer.getBoundingClientRect().width;
+      const height = el.getBoundingClientRect().height;
+      const lg = window.matchMedia("(min-width: 1024px)").matches;
+      const minAside = W >= 1280 ? 340 : 320;
+      const maxArea = lg ? W - GAP - minAside : W;
+      const cols = maxArea >= 560 ? 3 : 2;
+      // Kartu = foto 4:3 + padding (16) + teks (50). Lebar kartu dibatasi tinggi yang tersedia supaya
+      // dua baris selalu muat dan foto tetap utuh 4:3 (tidak dipotong). Satu baris hanya jika dua baris terlalu kecil.
+      const colW = (maxArea - (cols - 1) * 12) / cols;
+      const fitW = (rows: number) => (((height - 16 - (rows - 1) * 12) / rows - 66) * 4) / 3 + 16;
+      const rows = fitW(2) >= 220 ? 2 : 1;
+      const cardW = Math.floor(Math.min(colW, fitW(rows)));
+      // Jarak antar kartu tetap 12px; panel pilihan menyerap seluruh sisa lebar (melebar ke kiri), dan tingginya
+      // disamakan dengan tumpukan kartu (sejajar dari tepi atas kartu sampai tepi bawah baris terakhir).
+      const need = cols * cardW + (cols - 1) * 12;
+      const asideW = lg ? Math.round(Math.max(minAside, W - GAP - need)) : 0;
+      const stackH = lg ? Math.round(rows * (((cardW - 16) * 3) / 4 + 66) + (rows - 1) * 12) : 0;
+      const hd = head.current;
+      const top = lg && hd ? Math.round(hd.offsetHeight + parseFloat(getComputedStyle(hd).marginBottom)) : 0;
+      setGrid((g) => (g.cols === cols && g.rows === rows && g.cardW === cardW && g.asideW === asideW && g.stackH === stackH && g.top === top ? g : { cols, rows, cardW, asideW, stackH, top }));
     };
     fit();
     const ro = new ResizeObserver(fit);
+    ro.observe(outer);
     ro.observe(el);
+    if (head.current) ro.observe(head.current);
     return () => ro.disconnect();
   }, []);
 
@@ -253,12 +276,27 @@ export function ProductCollection({ products }: { products: Product[] }) {
   }, [list, current, perPage]);
 
   // Kunci animasi: berubah saat halaman, filter, urutan, atau ukuran grid berubah.
+  // Ukuran huruf panel pilihan: terbesar yang masih muat penuh di tinggi panel (tanpa scrollbar).
+  useLayoutEffect(() => {
+    const a = side.current;
+    if (!a || !grid.asideW) return;
+    let fs = 16;
+    a.style.height = `${grid.stackH}px`;
+    a.style.fontSize = `${fs}px`;
+    while (fs > 10 && a.scrollHeight > a.clientHeight + 0.5) {
+      fs -= 0.25;
+      a.style.fontSize = `${fs}px`;
+    }
+    // Layar pendek: huruf tidak dikecilkan lagi, panel memanjang secukupnya (maksimal setinggi area katalog).
+    if (a.scrollHeight > a.clientHeight + 0.5) a.style.height = `${Math.min(a.scrollHeight, area.current?.clientHeight ?? a.scrollHeight)}px`;
+  }, [grid.asideW, grid.stackH, active]);
+
   const viewKey = `${current}|${cat}|${price}|${certs.join(",")}|${sort}|${perPage}`;
 
   const filters = (
     <>
       <Group title="Kategori">
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-wrap gap-[.4em]">
           {CATEGORIES.filter((c) => counts[c.key]).map((c) => (
             <button key={c.key} type="button" aria-pressed={cat === c.key} onClick={() => change(setCat)(c.key)} className={chip(cat === c.key)}>
               {c.label}
@@ -268,7 +306,7 @@ export function ProductCollection({ products }: { products: Product[] }) {
         </div>
       </Group>
       <Group title="Rentang harga">
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-wrap gap-[.4em]">
           {PRICES.map((x) => (
             <button key={x.key} type="button" aria-pressed={price === x.key} onClick={() => change(setPrice)(x.key)} className={chip(price === x.key)}>
               {x.label}
@@ -277,7 +315,7 @@ export function ProductCollection({ products }: { products: Product[] }) {
         </div>
       </Group>
       <Group title="Sertifikasi">
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-wrap gap-[.4em]">
           {CERTS.map((c) => {
             const on = certs.includes(c.key);
             return (
@@ -295,7 +333,7 @@ export function ProductCollection({ products }: { products: Product[] }) {
         </div>
       </Group>
       <Group title="Kategori lainnya">
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-wrap gap-[.4em]">
           {EXTERNAL_CATEGORIES.map((c) => (
             <a
               key={c}
@@ -313,13 +351,13 @@ export function ProductCollection({ products }: { products: Product[] }) {
           ))}
         </div>
       </Group>
-      <div className="pt-3">
-        <p className="text-sm font-medium text-[#141414]">Butuh Pelayanan Jasa?</p>
+      <div className="pt-[.7em]">
+        <p className="text-[1.1em] font-medium text-[#141414]">Butuh Pelayanan Jasa?</p>
         <a
           href={waLink(WA_NUMBER, "Produk dan teknologi untuk membatik\nHalo ASTOETIK, saya ingin berkonsultasi tentang pelayanan jasa ASTOETIK. Mohon informasi layanan yang tersedia, biaya, dan prosedurnya")}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-4 py-2 text-xs font-semibold text-white shadow transition hover:bg-emerald-700"
+          className="mt-[.5em] inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-[1.1em] py-[.55em] text-[.95em] font-semibold text-white shadow transition hover:bg-emerald-700"
         >
           <FaWhatsapp className="size-3.5" />
           Konsultasi via WhatsApp
@@ -333,10 +371,10 @@ export function ProductCollection({ products }: { products: Product[] }) {
     "grid size-9 place-items-center rounded-full bg-white/80 text-hm-dark shadow-sm ring-1 ring-white transition duration-300 ease-out enabled:hover:-translate-y-0.5 enabled:hover:bg-hm-dark enabled:hover:text-white enabled:hover:shadow-[0_8px_18px_-8px_rgba(62,36,20,.6)] enabled:active:translate-y-0 enabled:active:scale-90 enabled:active:duration-100 disabled:cursor-not-allowed disabled:opacity-35";
 
   return (
-    <div className="flex min-h-0 flex-1 gap-4 lg:gap-6">
+    <div ref={box} className="flex min-h-0 flex-1 gap-4 lg:gap-6">
       {/* Kiri: katalog */}
       <div className="flex min-h-0 min-w-0 flex-1 flex-col">
-        <div className="mb-2 flex shrink-0 flex-wrap items-center justify-between gap-2 md:mb-3">
+        <div ref={head} className="mb-2 flex shrink-0 flex-wrap items-center justify-between gap-2 md:mb-3">
           <p className="text-xs text-hm-muted md:text-sm">
             {list.length ? (
               <>
@@ -390,11 +428,11 @@ export function ProductCollection({ products }: { products: Product[] }) {
                 initial="enter"
                 animate="center"
                 exit="exit"
-                className="grid h-full gap-2 md:gap-3"
-                style={{ gridTemplateColumns: `repeat(${grid.cols}, minmax(0, 1fr))`, gridTemplateRows: `repeat(${grid.rows}, minmax(0, 1fr))` }}
+                className="grid h-full gap-3"
+                style={{ gridTemplateColumns: `repeat(${grid.cols}, ${grid.cardW ? `${grid.cardW}px` : "minmax(0, 1fr)"})`, gridTemplateRows: `repeat(${grid.rows}, auto)`, alignContent: grid.asideW ? "start" : "space-evenly", justifyContent: "start" }}
               >
                 {shown.map((p) => (
-                  <motion.li key={p.code} variants={reduce ? undefined : cardVariants} className="min-h-0">
+                  <motion.li key={p.code} variants={reduce ? undefined : cardVariants} className="min-h-0 self-start">
                     <Card p={p} />
                   </motion.li>
                 ))}
@@ -437,19 +475,21 @@ export function ProductCollection({ products }: { products: Product[] }) {
 
       {/* Kanan: pilihan (desktop). Menggulir di dalam panel agar tinggi section tetap. */}
       <aside
+        ref={side}
         data-lenis-prevent
         aria-label="Pilihan katalog"
-        className="hidden w-[17rem] shrink-0 overflow-y-auto overscroll-contain rounded-3xl bg-white/60 p-4 shadow-[0_8px_24px_-14px_rgba(62,36,20,.3)] ring-1 ring-white [scrollbar-width:thin] lg:block xl:w-[19rem]"
+        style={grid.asideW ? { width: grid.asideW, height: grid.stackH, marginTop: grid.top } : undefined}
+        className="hidden w-[20rem] shrink-0 self-start flex-col overflow-hidden rounded-3xl bg-white/60 p-[1.1em] text-[.8rem] shadow-[0_8px_24px_-14px_rgba(62,36,20,.3)] ring-1 ring-white lg:flex xl:w-[24rem]"
       >
-        <div className="mb-3 flex items-center justify-between">
-          <p className="font-display text-lg font-medium text-[#141414]">Pilihan</p>
+        <div className="mb-[.6em] flex shrink-0 items-center justify-between">
+          <p className="font-display text-[1.45em] font-medium text-[#141414]">Pilihan</p>
           {active && (
-            <button type="button" onClick={reset} className="text-xs text-hm-mid underline-offset-2 hover:underline">
+            <button type="button" onClick={reset} className="text-[.95em] text-hm-mid underline-offset-2 hover:underline">
               Atur ulang
             </button>
           )}
         </div>
-        {filters}
+        <div className="flex min-h-0 flex-1 flex-col justify-between">{filters}</div>
       </aside>
 
       <FilterDrawer open={drawer} onClose={() => setDrawer(false)} onReset={active ? reset : undefined} count={list.length}>
@@ -506,7 +546,7 @@ function FilterDrawer({
             </button>
           </div>
         </div>
-        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-3">{children}</div>
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-3 text-[.8125rem]">{children}</div>
         <div className="border-t border-hm-dark/10 p-3">
           <button type="button" onClick={onClose} className="w-full rounded-full bg-hm-dark py-2.5 text-sm font-medium text-white">
             Lihat {count} produk

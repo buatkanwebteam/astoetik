@@ -78,8 +78,8 @@ export function Hero() {
           <Link href="/" aria-label="Astoetik, beranda" className="justify-self-start">
             <Image src="/home/logo-astoetik.png" alt="Astoetik" width={563} height={278} priority className="h-12 w-auto transition duration-300 hover:scale-105" />
           </Link>
-          <Glass className="hidden rounded-full px-5 py-2.5 lg:block">
-            <nav className="flex items-center gap-6 whitespace-nowrap text-sm text-white" aria-label="Menu utama">
+          <Glass className="hidden rounded-full px-6 py-3 lg:block">
+            <nav className="flex items-center gap-7 whitespace-nowrap text-base text-white" aria-label="Menu utama">
               {NAV.map((n) => (
                 <a
                   key={n.label}
@@ -124,7 +124,7 @@ export function Hero() {
               text={video.title}
               className="font-display text-5xl font-medium leading-[1.04] tracking-[-0.035em] md:text-7xl"
             />
-            <p className="mt-6 max-w-md text-base text-white/80">
+            <p className="mt-6 max-w-lg text-lg text-white/80 md:text-xl">
               Teknologi batik, pengetahuan produk, pendampingan AI, dan kemudahan digital commerce dalam satu ekosistem.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">

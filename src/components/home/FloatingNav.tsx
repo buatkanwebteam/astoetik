@@ -53,7 +53,7 @@ export function FloatingNav({ watch, items }: { watch: RefObject<HTMLElement | n
           {/* Kilau glossy: sorot lembut di separuh atas oval. */}
           <span aria-hidden className="pointer-events-none absolute inset-0 rounded-full bg-gradient-to-b from-white/20 via-white/[.04] via-50% to-transparent" />
 
-          <nav className="relative hidden items-center gap-6 whitespace-nowrap px-5 py-2.5 text-sm text-white lg:flex" aria-label="Menu utama (mengambang)">
+          <nav className="relative hidden items-center gap-8 whitespace-nowrap px-7 py-3.5 text-lg text-white lg:flex" aria-label="Menu utama (mengambang)">
             {items.map((n) => (
               <a key={n.label} href={n.href} className={link}>
                 {n.label}
@@ -66,7 +66,7 @@ export function FloatingNav({ watch, items }: { watch: RefObject<HTMLElement | n
             onClick={() => setOpen((v) => !v)}
             aria-label={open ? "Tutup menu" : "Buka menu"}
             aria-expanded={open}
-            className="relative flex items-center gap-2 px-5 py-2.5 text-sm text-white lg:hidden"
+            className="relative flex items-center gap-2 px-5 py-3 text-base text-white lg:hidden"
           >
             {open ? <FaXmark className="size-4" /> : <FaBars className="size-4" />}
             Menu
